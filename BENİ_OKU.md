@@ -1,6 +1,12 @@
-# Konuş Bakalım — v1.8.5
+# Konuş Bakalım — v1.8.6
 
 Leo ile konuşarak İngilizce öğreten Android uygulaması (yetişkinler için) + internetsiz Cep Çevirmeni.
+
+## Yenilikler (v1.8.6)
+
+- APK çok küçüldü (gereksiz işlemci dosyaları çıkarıldı).
+- Uygulama içi güncelleme: yeni sürüm çıkınca açılışta "Yeni sürüm" penceresi
+  gelir; Güncelle'ye basınca indirir ve kurar. Android Studio gerekmez.
 
 ## Yenilikler (v1.8.5)
 

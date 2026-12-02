@@ -12,8 +12,13 @@ android {
         applicationId = "com.ozdemir.konusbakalim"
         minSdk = 26
         targetSdk = 35
-        versionCode = 26
-        versionName = "1.8.5"
+        versionCode = 27
+        versionName = "1.8.6"
+
+        // Sadece günümüz telefonlarının işlemcisi (64 bit ARM): APK çok küçülür
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     // İmza: GitHub'da APK yapılırken anahtar app/konus.jks olarak konur (gizli, depoda yok)
