@@ -1,0 +1,279 @@
+package com.ozdemir.konusbakalim.ui
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.core.content.ContextCompat
+import com.ozdemir.konusbakalim.data.LESSONS
+import com.ozdemir.konusbakalim.data.Progress
+import com.ozdemir.konusbakalim.data.SavedStore
+import com.ozdemir.konusbakalim.data.Settings
+import com.ozdemir.konusbakalim.data.langOf
+import com.ozdemir.konusbakalim.speech.CaptionListener
+import com.ozdemir.konusbakalim.speech.Listener
+import com.ozdemir.konusbakalim.speech.Speaker
+import com.ozdemir.konusbakalim.speech.VoskCaption
+import com.ozdemir.konusbakalim.speech.VoskModels
+import com.ozdemir.konusbakalim.translate.OcrModels
+import com.ozdemir.konusbakalim.translate.OfflineTranslator
+import com.ozdemir.konusbakalim.translate.TextReader
+
+sealed interface Screen {
+    data object Home : Screen
+    data object Onboarding : Screen
+    data object Translate : Screen
+    data object LiveCamera : Screen
+    data object TravelPrep : Screen
+    data class Captions(val voice: Boolean) : Screen
+    data class Learn(val lessonId: Int) : Screen
+    data class Talk(val lessonId: Int, val learnScores: List<Int>) : Screen
+    data class Result(val lessonId: Int, val score: Int) : Screen
+}
+
+@Composable
+fun KonusApp(
+    speaker: Speaker,
+    listener: Listener,
+    captions: CaptionListener,
+    vosk: VoskCaption,
+    voskModels: VoskModels,
+    ocr: OcrModels,
+    progress: Progress,
+    settings: Settings,
+    translator: OfflineTranslator,
+    reader: TextReader,
+    saved: SavedStore,
+    themeMode: Int,
+    onThemeChange: (Int) -> Unit
+) {
+    val context = LocalContext.current
+    var screen by remember { mutableStateOf<Screen>(if (settings.audience == null) Screen.Onboarding else Screen.Home) }
+    var translateMode by remember { mutableIntStateOf(0) }
+    var pendingMic by remember { mutableStateOf<(() -> Unit)?>(null) }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val action = pendingMic
+        pendingMic = null
+        if (granted) {
+            action?.invoke()
+        } else {
+            Toast.makeText(context, "Konuşabilmek için mikrofon izni gerekli.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    // Mikrofon izni varsa çalıştır, yoksa önce izin iste
+    val withMic: (() -> Unit) -> Unit = { action ->
+        if (!listener.isAvailable()) {
+            Toast.makeText(
+                context,
+                "Bu telefonda ses tanıma bulunamadı. Google uygulamasının yüklü ve güncel olduğundan emin ol.",
+                Toast.LENGTH_LONG
+            ).show()
+        } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            action()
+        } else {
+            pendingMic = action
+            permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+
+    fun goTo(target: Screen) {
+        speaker.stop()
+        listener.cancel()
+        captions.stop()
+        vosk.stop()
+        if (target == Screen.Home) progress.refresh()
+        screen = target
+    }
+
+    BackHandler(enabled = screen != Screen.Home && screen != Screen.Onboarding) {
+        if (screen == Screen.LiveCamera || screen is Screen.Captions || screen == Screen.TravelPrep) goTo(Screen.Translate)
+        else goTo(Screen.Home)
+    }
+
+    val left = langOf(saved.left)
+    val right = langOf(saved.right)
+
+    // Tam ekran sayfalar (kenardan kenara, üst çubuk dahil)
+    if (screen == Screen.LiveCamera) {
+        LiveCameraScreen(
+            left = left,
+            right = right,
+            translator = translator,
+            speaker = speaker,
+            ocr = ocr,
+            onSwap = { saved.setLanguages(right.code, left.code) },
+            onClose = { goTo(Screen.Translate) }
+        )
+        return
+    }
+    val cap = screen
+    if (cap is Screen.Captions) {
+        CaptionScreen(
+            from = right,
+            to = left,
+            translator = translator,
+            google = captions,
+            vosk = vosk,
+            speaker = speaker,
+            startWithVoice = cap.voice,
+            onSwap = { saved.setLanguages(right.code, left.code) },
+            onClose = { goTo(Screen.Translate) }
+        )
+        return
+    }
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(K.Bg)
+            .safeDrawingPadding()
+    ) {
+        when (val s = screen) {
+            Screen.Onboarding -> OnboardingScreen(settings = settings, onDone = { goTo(Screen.Home) })
+            Screen.TravelPrep -> TravelPrepScreen(
+                saved = saved,
+                translator = translator,
+                voskModels = voskModels,
+                ocr = ocr,
+                speaker = speaker,
+                onBack = { goTo(Screen.Translate) }
+            )
+
+            Screen.Home, Screen.Translate -> {
+                Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f)) {
+                        if (s == Screen.Home) {
+                            HomeScreen(
+                                progress = progress,
+                                settings = settings,
+                                speaker = speaker,
+                                onChangeProfile = { goTo(Screen.Onboarding) },
+                                onTravelPrep = { goTo(Screen.TravelPrep) },
+                                onStart = { goTo(Screen.Learn(it)) },
+                                onTranslator = { goTo(Screen.Translate) },
+                                themeMode = themeMode,
+                                onThemeChange = onThemeChange
+                            )
+                        } else {
+                            TranslateScreen(
+                                translator = translator,
+                                saved = saved,
+                                reader = reader,
+                                speaker = speaker,
+                                listener = listener,
+                                withMic = withMic,
+                                voskModels = voskModels,
+                                mode = translateMode,
+                                onModeChange = { translateMode = it },
+                                onOpenLiveCamera = { goTo(Screen.LiveCamera) },
+                                onOpenCaptions = { voice -> goTo(Screen.Captions(voice)) },
+                                onOpenPrep = { goTo(Screen.TravelPrep) }
+                            )
+                        }
+                    }
+                    NavigationBar(
+                        containerColor = K.Card,
+                        windowInsets = WindowInsets(0, 0, 0, 0)
+                    ) {
+                        val colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = K.Blue,
+                            selectedTextColor = K.Blue,
+                            indicatorColor = K.BlueSoft,
+                            unselectedIconColor = K.Muted,
+                            unselectedTextColor = K.Muted
+                        )
+                        NavigationBarItem(
+                            selected = s == Screen.Home,
+                            onClick = { if (s != Screen.Home) goTo(Screen.Home) },
+                            icon = { Icon(Icons.Filled.School, contentDescription = null) },
+                            label = { Text("Dersler", fontWeight = FontWeight.Bold) },
+                            colors = colors
+                        )
+                        NavigationBarItem(
+                            selected = s == Screen.Translate,
+                            onClick = { if (s != Screen.Translate) goTo(Screen.Translate) },
+                            icon = { Icon(Icons.Filled.Translate, contentDescription = null) },
+                            label = { Text("Çevirmen", fontWeight = FontWeight.Bold) },
+                            colors = colors
+                        )
+                    }
+                }
+            }
+
+            is Screen.Learn -> {
+                val lesson = LESSONS.first { it.id == s.lessonId }
+                LearnScreen(
+                    lesson = lesson,
+                    speaker = speaker,
+                    listener = listener,
+                    withMic = withMic,
+                    onClose = { goTo(Screen.Home) },
+                    onDone = { scores -> screen = Screen.Talk(lesson.id, scores) },
+                    slow = settings.slowVoice
+                )
+            }
+
+            is Screen.Talk -> {
+                val lesson = LESSONS.first { it.id == s.lessonId }
+                TalkScreen(
+                    lesson = lesson,
+                    speaker = speaker,
+                    listener = listener,
+                    withMic = withMic,
+                    onClose = { goTo(Screen.Home) },
+                    onDone = { talkScores ->
+                        val all = s.learnScores.filter { it >= 0 } + talkScores
+                        val avg = if (all.isEmpty()) 0 else all.sum() / all.size
+                        progress.complete(lesson.id, avg)
+                        screen = Screen.Result(lesson.id, avg)
+                    }
+                )
+            }
+
+            is Screen.Result -> {
+                val lesson = LESSONS.first { it.id == s.lessonId }
+                ResultScreen(
+                    lesson = lesson,
+                    score = s.score,
+                    speaker = speaker,
+                    onHome = { goTo(Screen.Home) },
+                    onNext = { goTo(Screen.Learn(it)) }
+                )
+            }
+
+            // Tam ekran sayfalar yukarıda çiziliyor
+            Screen.LiveCamera, is Screen.Captions -> Unit
+        }
+    }
+}

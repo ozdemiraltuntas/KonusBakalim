@@ -1,0 +1,69 @@
+# Konuş Bakalım: GitHub'a her yeni sürüm gönderildiğinde APK'yı kendisi yapar
+# ve "Releases" bölümüne koyar. Telefondaki uygulama oradan güncellenir.
+name: APK yap ve yayınla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sürümü oku
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then
+            echo "Sürüm v$V zaten yayınlanmış, atlanıyor."
+            echo "yeni=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "yeni=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-java@v4
+        if: steps.ver.outputs.yeni == '1'
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.ver.outputs.yeni == '1'
+
+      - name: İmza anahtarını koy
+        if: steps.ver.outputs.yeni == '1'
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::KEYSTORE_B64 gizli anahtarı eklenmemiş (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > app/konus.jks
+
+      - name: APK yap
+        if: steps.ver.outputs.yeni == '1'
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Yayınla
+        if: steps.ver.outputs.yeni == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${{ steps.ver.outputs.v }}
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          # BENİ_OKU.md içindeki bu sürümün yenilikleri
+          awk -v v="## Yenilikler (v$V)" '$0==v{f=1;next} /^## /{if(f)exit} f' "BENİ_OKU.md" > notlar.txt || true
+          [ -s notlar.txt ] || echo "Konuş Bakalım $V" > notlar.txt
+          gh release create "v$V" "$APK" --title "Konuş Bakalım $V" --notes-file notlar.txt
