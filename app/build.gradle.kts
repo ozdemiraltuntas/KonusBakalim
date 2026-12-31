@@ -12,8 +12,8 @@ android {
         applicationId = "com.ozdemir.konusbakalim"
         minSdk = 26
         targetSdk = 35
-        versionCode = 27
-        versionName = "1.8.6"
+        versionCode = 28
+        versionName = "1.9.0"
 
         // Sadece günümüz telefonlarının işlemcisi (64 bit ARM): APK çok küçülür
         ndk {

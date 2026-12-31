@@ -679,7 +679,7 @@ fun LiveCameraScreen(
             Column(
                 Modifier
                     .align(Alignment.Center)
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(22.dp))
                     .background(Color.Black.copy(alpha = 0.6f))
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

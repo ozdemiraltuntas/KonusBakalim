@@ -224,7 +224,7 @@ fun ConversationPane(
                     Column(
                         Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(20.dp))
+                            .clip(RoundedCornerShape(22.dp))
                             .background(K.Card)
                             .padding(18.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)

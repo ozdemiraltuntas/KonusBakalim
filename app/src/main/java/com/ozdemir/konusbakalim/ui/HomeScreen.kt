@@ -1,5 +1,9 @@
 package com.ozdemir.konusbakalim.ui
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material.icons.filled.TextFields
+import androidx.compose.material.icons.filled.Subtitles
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -89,6 +93,7 @@ fun HomeScreen(
     speaker: Speaker,
     onStart: (Int) -> Unit,
     onTranslator: () -> Unit,
+    onTranslatorMode: (Int) -> Unit,
     onChangeProfile: () -> Unit,
     onTravelPrep: () -> Unit,
     themeMode: Int,
@@ -167,7 +172,7 @@ fun HomeScreen(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(18.dp))
                         .background(K.OrangeSoft)
                         .padding(14.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -183,8 +188,8 @@ fun HomeScreen(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(K.Blue)
+                    .clip(RoundedCornerShape(30.dp))
+                    .background(K.Hero)
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
@@ -250,32 +255,30 @@ fun HomeScreen(
             }
         }
 
-        // Cep Çevirmeni kısayolu
+        // Cep Çevirmeni: tek dokunuşla doğru bölüme
         item {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(K.Card)
-                    .clickable(role = Role.Button, onClick = onTranslator)
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    Modifier
-                        .size(44.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(K.OrangeSoft),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(Icons.Filled.Translate, contentDescription = null, tint = K.TipIcon)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Cep Çevirmeni", fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, color = K.Ink, modifier = Modifier.weight(1f))
+                    Text(
+                        "Tümü ›",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = K.Blue,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .clickable(role = Role.Button, onClick = onTranslator)
+                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                    )
                 }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("Cep Çevirmeni", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = K.Ink)
-                    Text("Yazı, konuşma, kamera, altyazı", fontSize = 13.sp, color = K.Muted)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    QuickTile("Konuşma", Icons.Filled.Forum, Color(0xFF5B5BF0), Modifier.weight(1f)) { onTranslatorMode(1) }
+                    QuickTile("Kamera", Icons.Filled.CameraAlt, Color(0xFFFF7A6B), Modifier.weight(1f)) { onTranslatorMode(2) }
                 }
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = K.Muted)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    QuickTile("Altyazı", Icons.Filled.Subtitles, Color(0xFF0EA5A0), Modifier.weight(1f)) { onTranslatorMode(3) }
+                    QuickTile("Yazı", Icons.Filled.TextFields, Color(0xFFF59E0B), Modifier.weight(1f)) { onTranslatorMode(0) }
+                }
             }
         }
 
@@ -284,7 +287,7 @@ fun HomeScreen(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(22.dp))
                     .background(K.Card)
                     .clickable(role = Role.Button, onClick = onTravelPrep)
                     .padding(16.dp),
@@ -389,9 +392,9 @@ private fun TopicCard(
 ) {
     Column(
         modifier
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(22.dp))
             .background(if (selected) K.BlueSoft else K.Card)
-            .then(if (selected) Modifier.border(2.dp, K.Blue, RoundedCornerShape(20.dp)) else Modifier)
+            .then(if (selected) Modifier.border(2.dp, K.Blue, RoundedCornerShape(22.dp)) else Modifier)
             .clickable(role = Role.Tab, onClick = onClick)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -555,5 +558,31 @@ private fun SwitchRow(label: String, value: Boolean, onChange: (Boolean) -> Unit
             onCheckedChange = onChange,
             colors = SwitchDefaults.colors(checkedTrackColor = K.Blue)
         )
+    }
+}
+
+/** Ana sayfadaki renkli hızlı çeviri kutusu. */
+@Composable
+private fun QuickTile(title: String, icon: ImageVector, tint: Color, modifier: Modifier, onClick: () -> Unit) {
+    Row(
+        modifier
+            .heightIn(min = 64.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(K.Card)
+            .clickable(role = Role.Button, onClickLabel = title, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(13.dp))
+                .background(tint.copy(alpha = 0.16f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
+        }
+        Spacer(Modifier.width(10.dp))
+        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = K.Ink, maxLines = 1)
     }
 }

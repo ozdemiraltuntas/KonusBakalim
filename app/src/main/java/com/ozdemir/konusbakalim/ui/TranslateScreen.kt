@@ -122,9 +122,9 @@ fun TranslateScreen(
         Row(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(18.dp))
                 .background(K.Card)
-                .padding(4.dp),
+                .padding(5.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             ModeTab("Yazı", Icons.Filled.TextFields, mode == 0, Modifier.weight(1f)) { onModeChange(0) }
@@ -190,9 +190,9 @@ fun TranslateScreen(
 private fun ModeTab(text: String, icon: ImageVector, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Column(
         modifier
-            .heightIn(min = 52.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (selected) K.Blue else K.Card)
+            .heightIn(min = 54.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .then(if (selected) Modifier.background(K.Hero) else Modifier.background(K.Card))
             .clickable(role = Role.Tab, onClick = onClick)
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -209,7 +209,7 @@ private fun VoiceCard(lang: Lang, status: VoiceStatus, speaker: Speaker) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(K.BlueSoft)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -337,7 +337,7 @@ private fun DownloadCard(lang: Lang, translator: OfflineTranslator) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(K.OrangeSoft)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -573,7 +573,7 @@ private fun TextPane(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(18.dp))
                         .background(K.Card)
                         .clickable { say(item.target, langOf(item.to)) }
                         .padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),

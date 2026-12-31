@@ -1,6 +1,16 @@
-# Konuş Bakalım — v1.8.6
+# Konuş Bakalım — v1.9.0
 
 Leo ile konuşarak İngilizce öğreten Android uygulaması (yetişkinler için) + internetsiz Cep Çevirmeni.
+
+## Yenilikler (v1.9.0)
+
+- Yeni modern görünüm: indigo-mor renk geçişleri, mercan renkli ana düğmeler,
+  daha yumuşak açık tema (göz yormayan beyaz) ve iç karartmayan lacivert koyu tema.
+- Ana sayfada "Cep Çevirmeni" kutuları: Konuşma, Kamera, Altyazı, Yazı
+  tek dokunuşla açılır.
+- Sekmeler arasında yumuşak geçiş, yuvarlatılmış alt menü.
+- Daha hızlı çeviri: iki dil arasında gidip gelirken çevirmen yeniden
+  yüklenmez; aynı yazı ikinci kez çevrilmez (kamera çok daha akıcı).
 
 ## Yenilikler (v1.8.6)
 

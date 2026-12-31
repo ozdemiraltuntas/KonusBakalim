@@ -29,8 +29,6 @@ class OfflineTranslator {
 
     private val startedAt = mutableMapOf<String, Long>()
     private val manager = RemoteModelManager.getInstance()
-    private var translator: Translator? = null
-    private var pair: Pair<String, String>? = null
 
     init {
         refresh()
@@ -131,8 +129,16 @@ class OfflineTranslator {
             onError("Önce dil paketini indir.")
             return
         }
+        val cacheKey = "$from|$to|$text"
+        results[cacheKey]?.let {
+            onResult(it)
+            return
+        }
         translatorFor(from, to).translate(text)
-            .addOnSuccessListener { onResult(it) }
+            .addOnSuccessListener {
+                results[cacheKey] = it
+                onResult(it)
+            }
             .addOnFailureListener { onError("Çeviri yapılamadı. Dil paketini tekrar indirmeyi dene.") }
     }
 
@@ -162,24 +168,38 @@ class OfflineTranslator {
         step(0)
     }
 
+    /**
+     * HIZ: her dil yönü için çevirmen hazır tutulur (karşılıklı konuşmada
+     * TR→EL, EL→TR arasında gidip gelirken her seferinde yeniden yüklenmez).
+     */
+    private val translators = LinkedHashMap<Pair<String, String>, Translator>()
+
+    /** HIZ: aynı yazı bir daha çevrilmez (kamera sürekli aynı yazıları görür). */
+    private val results = object : LinkedHashMap<String, String>(256, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>?): Boolean = size > 400
+    }
+
     private fun translatorFor(from: String, to: String): Translator {
-        val current = translator
-        if (current != null && pair == (from to to)) return current
-        closeTranslator()
+        val key = from to to
+        translators[key]?.let { return it }
+        // En fazla 4 yön açık kalsın (hafıza)
+        if (translators.size >= 4) {
+            val first = translators.keys.first()
+            translators.remove(first)?.close()
+        }
         val options = TranslatorOptions.Builder()
             .setSourceLanguage(from)
             .setTargetLanguage(to)
             .build()
         val t = Translation.getClient(options)
-        translator = t
-        pair = from to to
+        translators[key] = t
         return t
     }
 
     private fun closeTranslator() {
-        translator?.close()
-        translator = null
-        pair = null
+        translators.values.forEach { it.close() }
+        translators.clear()
+        results.clear()
     }
 
     fun close() {

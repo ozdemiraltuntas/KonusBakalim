@@ -323,7 +323,7 @@ fun TravelPrepScreen(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
-                .clip(RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(18.dp))
                 .background(K.Card)
                 .clickable(role = Role.Button) { picking = true }
                 .padding(horizontal = 16.dp),
@@ -491,7 +491,7 @@ private fun PrepRow(title: String, state: Pair<St, String>, actionLabel: String,
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(K.Card)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically

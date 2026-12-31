@@ -1,5 +1,10 @@
 package com.ozdemir.konusbakalim.ui
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.Crossfade
 import android.Manifest
 import android.content.pm.PackageManager
 import android.widget.Toast
@@ -172,8 +177,9 @@ fun KonusApp(
 
             Screen.Home, Screen.Translate -> {
                 Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.weight(1f)) {
-                        if (s == Screen.Home) {
+                    Crossfade(targetState = s, animationSpec = tween(220), modifier = Modifier.weight(1f), label = "sekme") { tab ->
+                      Box(Modifier.fillMaxSize()) {
+                        if (tab == Screen.Home) {
                             HomeScreen(
                                 progress = progress,
                                 settings = settings,
@@ -182,6 +188,10 @@ fun KonusApp(
                                 onTravelPrep = { goTo(Screen.TravelPrep) },
                                 onStart = { goTo(Screen.Learn(it)) },
                                 onTranslator = { goTo(Screen.Translate) },
+                                onTranslatorMode = { m ->
+                                    translateMode = m
+                                    goTo(Screen.Translate)
+                                },
                                 themeMode = themeMode,
                                 onThemeChange = onThemeChange
                             )
@@ -201,9 +211,12 @@ fun KonusApp(
                                 onOpenPrep = { goTo(Screen.TravelPrep) }
                             )
                         }
+                      }
                     }
                     NavigationBar(
+                        modifier = Modifier.clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)),
                         containerColor = K.Card,
+                        tonalElevation = 0.dp,
                         windowInsets = WindowInsets(0, 0, 0, 0)
                     ) {
                         val colors = NavigationBarItemDefaults.colors(

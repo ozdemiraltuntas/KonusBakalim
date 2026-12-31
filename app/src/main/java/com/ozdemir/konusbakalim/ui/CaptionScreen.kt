@@ -232,7 +232,7 @@ fun CaptionScreen(
                     else "👉 Daha doğru dinleme için dokun: Google'ın ${from.name} ses paketini indir (bir kez, Wi-Fi ile)",
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(18.dp))
                         .background(CaptionYellow.copy(alpha = 0.18f))
                         .clickable(enabled = odStatus == OdStatus.AVAILABLE) { OnDevicePacks.download(context, from.tag) }
                         .padding(14.dp),
@@ -375,7 +375,7 @@ private fun Info(text: String) {
         text,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(Color.White.copy(alpha = 0.1f))
             .padding(16.dp),
         color = Color.White.copy(alpha = 0.85f),

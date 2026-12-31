@@ -57,9 +57,9 @@ fun Bubble(
     dark: Boolean = false
 ) {
     val shape = if (fromLeo) {
-        RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 4.dp)
+        RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 20.dp, bottomStart = 6.dp)
     } else {
-        RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 4.dp, bottomStart = 18.dp)
+        RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 6.dp, bottomStart = 20.dp)
     }
     Column(
         modifier
@@ -97,9 +97,9 @@ fun PrimaryButton(
 ) {
     Row(
         modifier
-            .heightIn(min = 54.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (enabled) K.Orange else K.Line)
+            .heightIn(min = 56.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .then(if (enabled) Modifier.background(K.Accent) else Modifier.background(K.Line))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.Center,

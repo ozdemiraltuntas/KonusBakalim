@@ -261,7 +261,7 @@ fun TalkScreen(
                             Column(
                                 Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(16.dp))
+                                    .clip(RoundedCornerShape(18.dp))
                                     .background(K.Card)
                                     .padding(14.dp),
                                 verticalArrangement = Arrangement.spacedBy(6.dp)
