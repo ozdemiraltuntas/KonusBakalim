@@ -70,6 +70,7 @@ public class RenderThread extends Thread {
 
     private float mVolume;
 
+    private int testIndex = 0;
     private int scrfRst;
     private boolean isLip = false;      // 用于统计是否正在渲染口型
 
@@ -102,7 +103,6 @@ public class RenderThread extends Thread {
 
             @Override
             public void onPlayEnd() {
-                mCurrentBnfSession = -1;
                 callback.onPlayEnd();
             }
 
@@ -289,7 +289,7 @@ public class RenderThread extends Thread {
                     // 通知新的一段读取完成了,准备播放
                     audioPlayer.startPlay();
                 }
-                int bnfIndex = audioPlayer.getPlayIndex();
+                int bnfIndex = testIndex++; // DENEME: agir cekim
                 Logger.i("scrfdncnn readyCnt: " + readyCnt + " bnfIndex: " + bnfIndex);
                 scrfRst = scrfdncnn.filerst(mCurrentBnfSession, !TextUtils.isEmpty(frame.sgPath) ? frame.sgPath : frame.rawPath, !TextUtils.isEmpty(frame.maskPath) ? frame.maskPath : "", frame.rect, "", bnfIndex, rawBuffer.array(),  maskBuffer.array(),mModelInfo.getWidth() * mModelInfo.getHeight() * 3);
                 isLip = true;
@@ -333,6 +333,7 @@ public class RenderThread extends Thread {
         if (mCurrentBnfSession > 0){
             scrfdncnn.finsession(mCurrentBnfSession);
         }
+        testIndex = 0;
         mCurrentBnfSession = scrfdncnn.newsession();
         if (audioPlayer != null && isRendering){
             audioPlayer.pushStart();
