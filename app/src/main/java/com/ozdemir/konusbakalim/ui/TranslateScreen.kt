@@ -96,7 +96,7 @@ fun TranslateScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "Cep Çevirmeni",
+                "Çevirmen",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = K.Ink,

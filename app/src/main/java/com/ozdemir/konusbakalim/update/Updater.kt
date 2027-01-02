@@ -150,7 +150,7 @@ object Updater {
         progress = 0
         message = null
         val dir = File(context.cacheDir, "updates").apply { mkdirs() }
-        val file = File(dir, "KonusBakalim-v${rel.version}.apk")
+        val file = File(dir, "CepCevirmeni-v${rel.version}.apk")
         Thread {
             try {
                 var url = URL(rel.url)

@@ -15,6 +15,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "KonusBakalim"
+rootProject.name = "CepCevirmeni"
 include(":app")
 include(":duix")

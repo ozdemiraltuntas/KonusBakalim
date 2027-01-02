@@ -281,7 +281,7 @@ fun HomeScreen(
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Cep Çevirmeni", fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, color = K.Ink, modifier = Modifier.weight(1f))
+                    Text("Çevirmen", fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, color = K.Ink, modifier = Modifier.weight(1f))
                     Text(
                         "Tümü ›",
                         fontSize = 14.sp,
@@ -389,7 +389,7 @@ fun HomeScreen(
                 }
             }
             Text(
-                "Konuş Bakalım · Sürüm $version · Güncellemeleri kontrol et",
+                "Cep Çevirmeni · Sürüm $version · Güncellemeleri kontrol et",
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { com.ozdemir.konusbakalim.update.Updater.check(context, manual = true) }

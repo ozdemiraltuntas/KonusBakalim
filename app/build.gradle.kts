@@ -71,12 +71,12 @@ android {
         }
     }
 
-    // APK adı: KonusBakalim-v1.0.0.apk (app-debug.apk yerine)
+    // APK adı: CepCevirmeni-v1.0.0.apk (app-debug.apk yerine)
     applicationVariants.all {
         val variant = this
         outputs.all {
             val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            output.outputFileName = "KonusBakalim-v${variant.versionName}.apk"
+            output.outputFileName = "CepCevirmeni-v${variant.versionName}.apk"
         }
     }
 }

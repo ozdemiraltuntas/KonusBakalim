@@ -1,4 +1,4 @@
-# Konuş Bakalım: GitHub'a her yeni sürüm gönderildiğinde APK'yı kendisi yapar
+# Cep Çevirmeni: GitHub'a her yeni sürüm gönderildiğinde APK'yı kendisi yapar
 # ve "Releases" bölümüne koyar. Telefondaki uygulama oradan güncellenir.
 name: APK yap ve yayınla
 
@@ -65,5 +65,5 @@ jobs:
           APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
           # BENİ_OKU.md içindeki bu sürümün yenilikleri
           awk -v v="## Yenilikler (v$V)" '$0==v{f=1;next} /^## /{if(f)exit} f' "BENİ_OKU.md" > notlar.txt || true
-          [ -s notlar.txt ] || echo "Konuş Bakalım $V" > notlar.txt
-          gh release create "v$V" "$APK" --title "Konuş Bakalım $V" --notes-file notlar.txt
+          [ -s notlar.txt ] || echo "Cep Çevirmeni $V" > notlar.txt
+          gh release create "v$V" "$APK" --title "Cep Çevirmeni $V" --notes-file notlar.txt

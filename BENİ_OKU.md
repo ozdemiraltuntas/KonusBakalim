@@ -1,9 +1,12 @@
-# Konuş Bakalım — v2.0.0
+# Cep Çevirmeni — v2.0.0
+
+(Eski adı: Konuş Bakalım. Depo adı ve paket adı aynı kaldı; güncelleme bunlara bağlı, değiştirme.)
 
 Gerçek insan görüntülü bir arkadaşla konuşarak İngilizce öğreten Android uygulaması (yetişkinler için) + internetsiz Cep Çevirmeni.
 
 ## Yenilikler (v2.0.0)
 
+- Uygulamanın yeni adı: Cep Çevirmeni (eski adı Konuş Bakalım). Simgesi de yenilendi.
 - Çizgi karakter gitti: karşında gerçek insan görüntülü bir arkadaş var.
   Sofia, Lily, Oliver ve Leo'dan birini seç.
 - Arkadaşım sekmesi: görüntülü arama gibi birebir İngilizce sohbet. Seni dinler,
