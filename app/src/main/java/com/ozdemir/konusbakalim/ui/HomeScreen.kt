@@ -194,7 +194,7 @@ fun HomeScreen(
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .aspectRatio(1.05f)
+                    .aspectRatio(0.84f)
                     .clip(RoundedCornerShape(30.dp))
                     .clickable(role = Role.Button, onClickLabel = "${t.name} ile konuş", onClick = onBuddy)
             ) {
