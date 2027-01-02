@@ -1,0 +1,22 @@
+ABI x86_64,arm64-v8a
+
+BASTI Sohbet etmek istiyorum
+BASTI Başlayalım
+BASTI Arkadaşım
+BASTI Oliver
+BASTI Sofia
+BASTI Anahtarı ekle
+BASTI Vazgeç
+BASTI Görüntüyü indir
+indirme ['Görüntü motoru iniyor (1/2) · %19']
+BASTI İnternetsiz ders yap
+BASTI Devam
+BASTI Devam
+BASTI Devam
+BASTI Sofia: tekrar dinle
+BASTI Kapat
+BASTI Çevirmen
+BASTI Altyazı
+['Cep Çevirmeni', 'Yolculuğa hazırlık', 'Yazı', 'Konuşma', 'Kamera', 'Altyazı', 'Türkçe', 'İngilizce', 'Türkçe paketi telefonda yok (~30 MB). Bir kez internetle indir, sonra internetsiz çalışır.', 'İndir', 'Türkçe sesli okuma paketi telefonda yok. Bir kez indir, sonra internetsiz sesli okur.', 'Sesi indir', 'Film ve haber altyazısı', "İngilizce film, dizi ya da haber izlerken telefonu TV'nin veya hoparlörün yakınına koy. Konuşmalar dinlenir ve Türkçe altyazı olarak tam ekranda büyük yazıyla görünür.", 'İngilizce → Türkçe', 'Altyazıyı başlat', 'Sesli tercüman (yazı + ses)', 'Sesli tercüman çeviriyi Türkçe olarak sesli de okur. Kulaklık takarsan film sesini kesmeden okur.', 'Önce yukarıdan dil paketlerini indir.', 'Dersler', 'Arkadaşım', 'Çevirmen']
+CALISIYOR 4925
+

@@ -1,0 +1,400 @@
+01-02 13:46:52.741  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 931
+01-02 13:46:52.763  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 931 rst: -99
+01-02 13:46:52.781  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 932
+01-02 13:46:52.797  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 932 rst: -99
+01-02 13:46:52.822  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 933
+01-02 13:46:52.863  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 933 rst: -99
+01-02 13:46:52.867  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 934
+01-02 13:46:52.895  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 934 rst: -99
+01-02 13:46:52.908  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 935
+01-02 13:46:52.935  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 935 rst: -99
+01-02 13:46:52.949  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 936
+01-02 13:46:52.976  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 936 rst: -99
+01-02 13:46:52.992  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 937
+01-02 13:46:53.013  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 937 rst: -99
+01-02 13:46:53.037  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 938
+01-02 13:46:53.071  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 938 rst: -99
+01-02 13:46:53.078  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 939
+01-02 13:46:53.096  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 939 rst: -99
+01-02 13:46:53.122  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 940
+01-02 13:46:53.133  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 940 rst: -99
+01-02 13:46:53.164  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 941
+01-02 13:46:53.179  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 941 rst: -99
+01-02 13:46:53.204  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 942
+01-02 13:46:53.216  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 942 rst: -99
+01-02 13:46:53.246  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 943
+01-02 13:46:53.267  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 943 rst: -99
+01-02 13:46:53.293  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 944
+01-02 13:46:53.312  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 944 rst: -99
+01-02 13:46:53.334  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 945
+01-02 13:46:53.348  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 945 rst: -99
+01-02 13:46:53.383  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 946
+01-02 13:46:53.398  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 946 rst: -99
+01-02 13:46:53.424  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 947
+01-02 13:46:53.445  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 947 rst: -99
+01-02 13:46:53.463  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 948
+01-02 13:46:53.491  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 948 rst: -99
+01-02 13:46:53.503  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 949
+01-02 13:46:53.518  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 949 rst: -99
+01-02 13:46:53.544  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 950
+01-02 13:46:53.555  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 950 rst: -99
+01-02 13:46:53.592  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 951
+01-02 13:46:53.606  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 951 rst: -99
+01-02 13:46:53.641  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 952
+01-02 13:46:53.656  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 952 rst: -99
+01-02 13:46:53.684  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 953
+01-02 13:46:53.702  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 953 rst: -99
+01-02 13:46:53.724  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 954
+01-02 13:46:53.742  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 954 rst: -99
+01-02 13:46:53.768  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 955
+01-02 13:46:53.783  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 955 rst: -99
+01-02 13:46:53.808  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 956
+01-02 13:46:53.826  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 956 rst: -99
+01-02 13:46:53.849  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 957
+01-02 13:46:53.872  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 957 rst: -99
+01-02 13:46:53.890  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 958
+01-02 13:46:53.906  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 958 rst: -99
+01-02 13:46:53.933  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 959
+01-02 13:46:53.948  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 959 rst: -99
+01-02 13:46:53.978  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 960
+01-02 13:46:53.990  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 960 rst: -99
+01-02 13:46:54.018  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 961
+01-02 13:46:54.050  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 961 rst: -99
+01-02 13:46:54.058  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 962
+01-02 13:46:54.091  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 962 rst: -99
+01-02 13:46:54.100  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 963
+01-02 13:46:54.133  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 963 rst: -99
+01-02 13:46:54.141  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 964
+01-02 13:46:54.151  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 964 rst: -99
+01-02 13:46:54.182  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 965
+01-02 13:46:54.202  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 965 rst: -99
+01-02 13:46:54.222  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 966
+01-02 13:46:54.247  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 966 rst: -99
+01-02 13:46:54.264  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 967
+01-02 13:46:54.280  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 967 rst: -99
+01-02 13:46:54.305  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 968
+01-02 13:46:54.324  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 968 rst: -99
+01-02 13:46:54.345  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 969
+01-02 13:46:54.381  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 969 rst: -99
+01-02 13:46:54.386  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 970
+01-02 13:46:54.421  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 970 rst: -99
+01-02 13:46:54.435  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 971
+01-02 13:46:54.451  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 971 rst: -99
+01-02 13:46:54.475  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 972
+01-02 13:46:54.483  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 972 rst: -99
+01-02 13:46:54.516  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 973
+01-02 13:46:54.534  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 973 rst: -99
+01-02 13:46:54.556  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 974
+01-02 13:46:54.575  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 974 rst: -99
+01-02 13:46:54.599  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 975
+01-02 13:46:54.614  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 975 rst: -99
+01-02 13:46:54.640  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 976
+01-02 13:46:54.666  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 976 rst: -99
+01-02 13:46:54.681  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 977
+01-02 13:46:54.702  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 977 rst: -99
+01-02 13:46:54.702  4925  6473 I Arkadas : kare=1100 dudak=978 rc=-99 ort=83ms
+01-02 13:46:54.721  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 978
+01-02 13:46:54.736  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 978 rst: -99
+01-02 13:46:54.762  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 979
+01-02 13:46:54.773  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 979 rst: -99
+01-02 13:46:54.802  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 980
+01-02 13:46:54.817  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 980 rst: -99
+01-02 13:46:54.842  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 981
+01-02 13:46:54.865  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 981 rst: -99
+01-02 13:46:54.882  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 982
+01-02 13:46:54.906  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 982 rst: -99
+01-02 13:46:54.922  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 983
+01-02 13:46:54.937  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 983 rst: -99
+01-02 13:46:54.964  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 984
+01-02 13:46:54.997  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 984 rst: -99
+01-02 13:46:55.007  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 985
+01-02 13:46:55.032  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 985 rst: -99
+01-02 13:46:55.048  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 986
+01-02 13:46:55.070  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 986 rst: -99
+01-02 13:46:55.088  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 987
+01-02 13:46:55.098  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 987 rst: -99
+01-02 13:46:55.131  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 988
+01-02 13:46:55.152  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 988 rst: -99
+01-02 13:46:55.177  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 989
+01-02 13:46:55.199  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 989 rst: -99
+01-02 13:46:55.218  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 990
+01-02 13:46:55.249  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 990 rst: -99
+01-02 13:46:55.264  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 991
+01-02 13:46:55.296  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 991 rst: -99
+01-02 13:46:55.304  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 992
+01-02 13:46:55.315  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 992 rst: -99
+01-02 13:46:55.349  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 993
+01-02 13:46:55.370  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 993 rst: -99
+01-02 13:46:55.392  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 994
+01-02 13:46:55.413  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 994 rst: -99
+01-02 13:46:55.435  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 995
+01-02 13:46:55.460  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 995 rst: -99
+01-02 13:46:55.476  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 996
+01-02 13:46:55.500  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 996 rst: -99
+01-02 13:46:55.523  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 997
+01-02 13:46:55.539  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 997 rst: -99
+01-02 13:46:55.565  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 998
+01-02 13:46:55.624  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 998 rst: -99
+01-02 13:46:55.625  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 999
+01-02 13:46:55.650  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 999 rst: -99
+01-02 13:46:55.670  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1000
+01-02 13:46:55.686  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1000 rst: -99
+01-02 13:46:55.710  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1001
+01-02 13:46:55.752  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1001 rst: -99
+01-02 13:46:55.788  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1002
+01-02 13:46:55.844  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1002 rst: -99
+01-02 13:46:55.844  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1003
+01-02 13:46:55.859  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1003 rst: -99
+01-02 13:46:55.884  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1004
+01-02 13:46:55.917  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1004 rst: -99
+01-02 13:46:55.926  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1005
+01-02 13:46:55.951  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1005 rst: -99
+01-02 13:46:55.974  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1006
+01-02 13:46:56.030  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1006 rst: -99
+01-02 13:46:56.030  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1007
+01-02 13:46:56.042  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1007 rst: -99
+01-02 13:46:56.070  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1008
+01-02 13:46:56.086  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1008 rst: -99
+01-02 13:46:56.114  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1009
+01-02 13:46:56.130  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1009 rst: -99
+01-02 13:46:56.156  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1010
+01-02 13:46:56.172  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1010 rst: -99
+01-02 13:46:56.198  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1011
+01-02 13:46:56.233  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1011 rst: -99
+01-02 13:46:56.242  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1012
+01-02 13:46:56.263  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1012 rst: -99
+01-02 13:46:56.283  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1013
+01-02 13:46:56.302  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1013 rst: -99
+01-02 13:46:56.323  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1014
+01-02 13:46:56.357  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1014 rst: -99
+01-02 13:46:56.368  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1015
+01-02 13:46:56.387  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1015 rst: -99
+01-02 13:46:56.408  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1016
+01-02 13:46:56.423  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1016 rst: -99
+01-02 13:46:56.449  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1017
+01-02 13:46:56.477  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1017 rst: -99
+01-02 13:46:56.498  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1018
+01-02 13:46:56.523  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1018 rst: -99
+01-02 13:46:56.538  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1019
+01-02 13:46:56.557  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1019 rst: -99
+01-02 13:46:56.587  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1020
+01-02 13:46:56.621  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1020 rst: -99
+01-02 13:46:56.632  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1021
+01-02 13:46:56.664  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1021 rst: -99
+01-02 13:46:56.672  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1022
+01-02 13:46:56.688  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1022 rst: -99
+01-02 13:46:56.713  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1023
+01-02 13:46:56.724  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1023 rst: -99
+01-02 13:46:56.753  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1024
+01-02 13:46:56.780  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1024 rst: -99
+01-02 13:46:56.793  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1025
+01-02 13:46:56.801  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1025 rst: -99
+01-02 13:46:56.833  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1026
+01-02 13:46:56.857  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1026 rst: -99
+01-02 13:46:56.874  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1027
+01-02 13:46:56.884  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1027 rst: -99
+01-02 13:46:56.886  4925  6473 I Arkadas : kare=1150 dudak=1028 rc=-99 ort=80ms
+01-02 13:46:56.917  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1028
+01-02 13:46:56.933  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1028 rst: -99
+01-02 13:46:56.957  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1029
+01-02 13:46:56.972  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1029 rst: -99
+01-02 13:46:56.997  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1030
+01-02 13:46:57.006  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1030 rst: -99
+01-02 13:46:57.038  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1031
+01-02 13:46:57.049  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1031 rst: -99
+01-02 13:46:57.085  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1032
+01-02 13:46:57.096  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1032 rst: -99
+01-02 13:46:57.125  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1033
+01-02 13:46:57.147  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1033 rst: -99
+01-02 13:46:57.165  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1034
+01-02 13:46:57.179  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1034 rst: -99
+01-02 13:46:57.206  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1035
+01-02 13:46:57.224  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1035 rst: -99
+01-02 13:46:57.246  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1036
+01-02 13:46:57.276  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1036 rst: -99
+01-02 13:46:57.287  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1037
+01-02 13:46:57.310  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1037 rst: -99
+01-02 13:46:57.327  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1038
+01-02 13:46:57.341  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1038 rst: -99
+01-02 13:46:57.370  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1039
+01-02 13:46:57.400  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1039 rst: -99
+01-02 13:46:57.410  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1040
+01-02 13:46:57.431  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1040 rst: -99
+01-02 13:46:57.457  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1041
+01-02 13:46:57.468  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1041 rst: -99
+01-02 13:46:57.498  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1042
+01-02 13:46:57.517  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1042 rst: -99
+01-02 13:46:57.540  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1043
+01-02 13:46:57.553  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1043 rst: -99
+01-02 13:46:57.581  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1044
+01-02 13:46:57.608  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1044 rst: -99
+01-02 13:46:57.621  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1045
+01-02 13:46:57.653  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1045 rst: -99
+01-02 13:46:57.661  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1046
+01-02 13:46:57.673  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1046 rst: -99
+01-02 13:46:57.701  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1047
+01-02 13:46:57.717  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1047 rst: -99
+01-02 13:46:57.742  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1048
+01-02 13:46:57.762  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1048 rst: -99
+01-02 13:46:57.783  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1049
+01-02 13:46:57.794  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1049 rst: -99
+01-02 13:46:57.823  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1050
+01-02 13:46:57.838  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1050 rst: -99
+01-02 13:46:57.864  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1051
+01-02 13:46:57.889  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1051 rst: -99
+01-02 13:46:57.904  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1052
+01-02 13:46:57.914  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1052 rst: -99
+01-02 13:46:57.944  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1053
+01-02 13:46:57.953  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1053 rst: -99
+01-02 13:46:57.985  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1054
+01-02 13:46:58.004  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1054 rst: -99
+01-02 13:46:58.025  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1055
+01-02 13:46:58.054  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1055 rst: -99
+01-02 13:46:58.066  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1056
+01-02 13:46:58.085  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1056 rst: -99
+01-02 13:46:58.106  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1057
+01-02 13:46:58.123  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1057 rst: -99
+01-02 13:46:58.147  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1058
+01-02 13:46:58.167  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1058 rst: -99
+01-02 13:46:58.189  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1059
+01-02 13:46:58.214  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1059 rst: -99
+01-02 13:46:58.234  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1060
+01-02 13:46:58.267  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1060 rst: -99
+01-02 13:46:58.279  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1061
+01-02 13:46:58.306  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1061 rst: -99
+01-02 13:46:58.319  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1062
+01-02 13:46:58.331  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1062 rst: -99
+01-02 13:46:58.343  6742  6742 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:46:58.349  6742  6742 I AndroidRuntime: Using default boot image
+01-02 13:46:58.350  6742  6742 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:46:58.359  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1063
+01-02 13:46:58.381  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1063 rst: -99
+01-02 13:46:58.400  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1064
+01-02 13:46:58.411  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1064 rst: -99
+01-02 13:46:58.441  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1065
+01-02 13:46:58.459  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1065 rst: -99
+01-02 13:46:58.481  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1066
+01-02 13:46:58.504  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1066 rst: -99
+01-02 13:46:58.521  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1067
+01-02 13:46:58.532  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1067 rst: -99
+01-02 13:46:58.564  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1068
+01-02 13:46:58.615  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1068 rst: -99
+01-02 13:46:58.618  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1069
+01-02 13:46:58.629  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1069 rst: -99
+01-02 13:46:58.662  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1070
+01-02 13:46:58.685  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1070 rst: -99
+01-02 13:46:58.702  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1071
+01-02 13:46:58.719  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1071 rst: -99
+01-02 13:46:58.744  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1072
+01-02 13:46:58.762  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1072 rst: -99
+01-02 13:46:58.788  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1073
+01-02 13:46:58.807  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1073 rst: -99
+01-02 13:46:58.834  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1074
+01-02 13:46:58.855  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1074 rst: -99
+01-02 13:46:58.876  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1075
+01-02 13:46:58.890  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1075 rst: -99
+01-02 13:46:58.917  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1076
+01-02 13:46:58.939  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1076 rst: -99
+01-02 13:46:58.958  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1077
+01-02 13:46:58.975  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1077 rst: -99
+01-02 13:46:58.975  4925  6473 I Arkadas : kare=1200 dudak=1078 rc=-99 ort=77ms
+01-02 13:46:59.000  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1078
+01-02 13:46:59.022  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1078 rst: -99
+01-02 13:46:59.041  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1079
+01-02 13:46:59.078  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1079 rst: -99
+01-02 13:46:59.086  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1080
+01-02 13:46:59.115  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1080 rst: -99
+01-02 13:46:59.127  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1081
+01-02 13:46:59.148  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1081 rst: -99
+01-02 13:46:59.168  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1082
+01-02 13:46:59.206  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1082 rst: -99
+01-02 13:46:59.208  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1083
+01-02 13:46:59.230  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1083 rst: -99
+01-02 13:46:59.248  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1084
+01-02 13:46:59.257  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1084 rst: -99
+01-02 13:46:59.292  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1085
+01-02 13:46:59.314  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1085 rst: -99
+01-02 13:46:59.334  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1086
+01-02 13:46:59.360  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1086 rst: -99
+01-02 13:46:59.376  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1087
+01-02 13:46:59.404  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1087 rst: -99
+01-02 13:46:59.418  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1088
+01-02 13:46:59.434  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1088 rst: -99
+01-02 13:46:59.458  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1089
+01-02 13:46:59.477  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1089 rst: -99
+01-02 13:46:59.499  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1090
+01-02 13:46:59.516  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1090 rst: -99
+01-02 13:46:59.539  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1091
+01-02 13:46:59.566  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1091 rst: -99
+01-02 13:46:59.580  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1092
+01-02 13:46:59.592  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1092 rst: -99
+01-02 13:46:59.622  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1093
+01-02 13:46:59.636  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1093 rst: -99
+01-02 13:46:59.664  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1094
+01-02 13:46:59.682  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1094 rst: -99
+01-02 13:46:59.703  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1095
+01-02 13:46:59.717  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1095 rst: -99
+01-02 13:46:59.743  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1096
+01-02 13:46:59.752  6742  6742 D AndroidRuntime: Shutting down VM
+01-02 13:46:59.752  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1096 rst: -99
+01-02 13:46:59.784  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1097
+01-02 13:46:59.809  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1097 rst: -99
+01-02 13:46:59.826  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1098
+01-02 13:46:59.852  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1098 rst: -99
+01-02 13:46:59.877  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1099
+01-02 13:46:59.893  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1099 rst: -99
+01-02 13:46:59.918  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1100
+01-02 13:46:59.943  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1100 rst: -99
+01-02 13:46:59.966  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1101
+01-02 13:46:59.996  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1101 rst: -99
+01-02 13:47:00.007  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1102
+01-02 13:47:00.039  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1102 rst: -99
+01-02 13:47:00.048  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1103
+01-02 13:47:00.094  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1103 rst: -99
+01-02 13:47:00.094  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1104
+01-02 13:47:00.116  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1104 rst: -99
+01-02 13:47:00.135  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1105
+01-02 13:47:00.150  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1105 rst: -99
+01-02 13:47:00.176  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1106
+01-02 13:47:00.203  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1106 rst: -99
+01-02 13:47:00.217  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1107
+01-02 13:47:00.255  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1107 rst: -99
+01-02 13:47:00.258  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1108
+01-02 13:47:00.278  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1108 rst: -99
+01-02 13:47:00.298  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1109
+01-02 13:47:00.308  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1109 rst: -99
+01-02 13:47:00.341  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1110
+01-02 13:47:00.364  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1110 rst: -99
+01-02 13:47:00.385  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1111
+01-02 13:47:00.403  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1111 rst: -99
+01-02 13:47:00.425  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1112
+01-02 13:47:00.444  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1112 rst: -99
+01-02 13:47:00.466  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1113
+01-02 13:47:00.494  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1113 rst: -99
+01-02 13:47:00.508  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1114
+01-02 13:47:00.518  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1114 rst: -99
+01-02 13:47:00.550  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1115
+01-02 13:47:00.564  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1115 rst: -99
+01-02 13:47:00.592  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1116
+01-02 13:47:00.615  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1116 rst: -99
+01-02 13:47:00.632  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1117
+01-02 13:47:00.651  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1117 rst: -99
+01-02 13:47:00.672  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1118
+01-02 13:47:00.689  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1118 rst: -99
+01-02 13:47:00.746  4925  6473 I DUIX-SDK: ~scrfdncnn readyCnt: 37 bnfIndex: 1119
+01-02 13:47:00.760  4925  6473 I DUIX-SDK: ~scrfdncnn.filerst bnf index: 1119 rst: -99
+01-02 13:47:00.772  4925  6473 I DUIX-SDK: ~handleStopRender
+01-02 13:47:00.788  4925  6473 I DUIX-SDK: ~duix thread quit!
+01-02 13:47:00.856  4925  6473 D DUIX-SDK: ~NCNN释放
+01-02 13:47:06.885  6777  6777 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:47:06.889  6777  6777 I AndroidRuntime: Using default boot image
+01-02 13:47:06.889  6777  6777 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:47:08.044  6777  6777 D AndroidRuntime: Shutting down VM
+01-02 13:47:11.475  6808  6808 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:47:11.479  6808  6808 I AndroidRuntime: Using default boot image
+01-02 13:47:11.479  6808  6808 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:47:12.637  6808  6808 D AndroidRuntime: Shutting down VM
+01-02 13:47:17.334  6837  6837 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:47:17.337  6837  6837 I AndroidRuntime: Using default boot image
+01-02 13:47:17.337  6837  6837 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:47:18.488  6837  6837 D AndroidRuntime: Shutting down VM
