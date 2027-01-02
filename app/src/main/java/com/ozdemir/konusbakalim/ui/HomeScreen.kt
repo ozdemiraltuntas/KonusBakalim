@@ -399,6 +399,19 @@ fun HomeScreen(
                 color = K.Muted
             )
         }
+        item { Signature() }
+    }
+}
+
+/** Geliştirici imzası: ana sayfanın ve Ayarlar'ın en altında. */
+@Composable
+private fun Signature() {
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("Geliştirici", fontSize = 12.sp, color = K.Muted)
+        Text("Özdemir ALTUNTAŞ", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = K.Ink)
     }
 }
 
@@ -557,6 +570,7 @@ private fun SettingsDialog(
                 TextButton(onClick = onChangeProfile) {
                     Text("Profilimi değiştir", fontWeight = FontWeight.Bold)
                 }
+                Signature()
             }
         },
         containerColor = K.Card

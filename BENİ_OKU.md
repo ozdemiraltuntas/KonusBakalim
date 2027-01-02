@@ -7,6 +7,7 @@ Gerçek insan görüntülü bir arkadaşla konuşarak İngilizce öğreten Andro
 ## Yenilikler (v2.0.0)
 
 - Uygulamanın yeni adı: Cep Çevirmeni (eski adı Konuş Bakalım). Simgesi de yenilendi.
+- Ana sayfanın ve Ayarlar'ın altında geliştirici imzası: Özdemir ALTUNTAŞ.
 - Çizgi karakter gitti: karşında gerçek insan görüntülü bir arkadaş var.
   Sofia, Lily, Oliver ve Leo'dan birini seç.
 - Arkadaşım sekmesi: görüntülü arama gibi birebir İngilizce sohbet. Seni dinler,
