@@ -35,7 +35,7 @@ jobs:
       - run: |
           cat gez.txt || true
           echo ==== LOG
-          grep -E 'AndroidRuntime|FATAL|DEBUG  |tombstone|Arkadas|DUIX|duix|UnsatisfiedLink' hepsi.txt | cut -c1-220 | grep -v '耗时' | tail -120 | tee gunluk.txt || true
+          grep -E 'AndroidRuntime|FATAL|DEBUG  |tombstone|Arkadas|DUIX|duix|UnsatisfiedLink' hepsi.txt | cut -c1-220 | grep -v '耗时' | grep -v 'JNI critical' | grep -v AndroidRuntime:.*uiauto | tail -400 | tee gunluk.txt || true
           grep -c '耗时' hepsi.txt || true
           mkdir -p ekran; cp gez.txt gunluk.txt ekran/ || true
           git config user.name deneme; git config user.email deneme@users.noreply.github.com

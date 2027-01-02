@@ -143,6 +143,8 @@ class AvatarEngine(private val context: Context) {
                     main.post { if (id == openId) onEvent(event, msg) }
                 }
                 duix = d
+                var lips = 0; var all = 0; var ms = 0L
+                d.setReporter { rc, lip, t -> all++; if (lip) { lips++; ms += t }; if (all % 50 == 0) Log.i(TAG, "kare=$all dudak=$lips rc=$rc ort=${if (lips > 0) ms / lips else 0}ms") }
                 d.init()
             } catch (e: Throwable) {
                 Log.e(TAG, "Görüntü açılamadı", e)
@@ -167,6 +169,7 @@ class AvatarEngine(private val context: Context) {
     }
 
     private fun onEvent(event: String?, msg: String?) {
+        Log.i(TAG, "olay $event $msg")
         when (event) {
             Constant.CALLBACK_EVENT_INIT_READY -> ready = true
             Constant.CALLBACK_EVENT_INIT_ERROR -> {
@@ -188,6 +191,7 @@ class AvatarEngine(private val context: Context) {
         startedAt = System.currentTimeMillis()
         talking = true
         usingDuix = ready && duix != null
+        Log.i(TAG, "basla duix=$usingDuix")
         if (usingDuix) duix?.startPush() else player.begin()
     }
 

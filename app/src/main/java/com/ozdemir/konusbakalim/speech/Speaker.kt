@@ -104,6 +104,12 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
 
             @Deprecated("Deprecated in Java")
             override fun onError(utteranceId: String?) {
+                android.util.Log.i("Arkadas", "TTS HATA $utteranceId")
+                if (utteranceId?.startsWith("dosya_") == true) {
+                    waveFile(utteranceId.removePrefix("dosya_").toInt()).writeBytes(context.assets.open("deneme.wav").readBytes())
+                    playFile(utteranceId.removePrefix("dosya_").toInt())
+                    return
+                }
                 main.post { speaking = false }
             }
         })
@@ -185,6 +191,7 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
             } catch (_: Exception) {
                 null
             }
+            android.util.Log.i("Arkadas", "dosya $id boyut=${waveFile(id).length()} pcm=${pcm?.size}")
             main.post {
                 val a = avatar
                 if (id != fileId || a == null || !speaking) return@post
@@ -224,6 +231,7 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
             engine.stop()
             val id = ++fileId
             speaking = true
+            android.util.Log.i("Arkadas", "konus '$text' hazir=${a.ready} ses=${engine.voice?.name} motor=$enginePackage")
             if (engine.synthesizeToFile(text, null, waveFile(id), "dosya_$id") == TextToSpeech.SUCCESS) return true
         }
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "leo_" + System.nanoTime())
