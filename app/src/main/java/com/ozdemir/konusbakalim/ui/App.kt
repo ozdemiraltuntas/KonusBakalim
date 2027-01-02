@@ -1,6 +1,11 @@
 package com.ozdemir.konusbakalim.ui
 
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.filled.Videocam
+import com.ozdemir.konusbakalim.avatar.AvatarEngine
+import com.ozdemir.konusbakalim.avatar.Teachers
+import com.ozdemir.konusbakalim.avatar.withTeacher
+import com.ozdemir.konusbakalim.buddy.BuddyStore
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.animation.core.tween
@@ -53,6 +58,8 @@ sealed interface Screen {
     data object Home : Screen
     data object Onboarding : Screen
     data object Translate : Screen
+    data object Buddy : Screen
+    data object Call : Screen
     data object LiveCamera : Screen
     data object TravelPrep : Screen
     data class Captions(val voice: Boolean) : Screen
@@ -74,6 +81,8 @@ fun KonusApp(
     translator: OfflineTranslator,
     reader: TextReader,
     saved: SavedStore,
+    avatar: AvatarEngine,
+    buddy: BuddyStore,
     themeMode: Int,
     onThemeChange: (Int) -> Unit
 ) {
@@ -123,6 +132,7 @@ fun KonusApp(
 
     BackHandler(enabled = screen != Screen.Home && screen != Screen.Onboarding) {
         if (screen == Screen.LiveCamera || screen is Screen.Captions || screen == Screen.TravelPrep) goTo(Screen.Translate)
+        else if (screen == Screen.Call) goTo(Screen.Buddy)
         else goTo(Screen.Home)
     }
 
@@ -139,6 +149,16 @@ fun KonusApp(
             ocr = ocr,
             onSwap = { saved.setLanguages(right.code, left.code) },
             onClose = { goTo(Screen.Translate) }
+        )
+        return
+    }
+    if (screen == Screen.Call) {
+        CallScreen(
+            engine = avatar,
+            store = buddy,
+            translator = translator,
+            onPracticed = { progress.practiced() },
+            onClose = { goTo(Screen.Buddy) }
         )
         return
     }
@@ -175,11 +195,22 @@ fun KonusApp(
                 onBack = { goTo(Screen.Translate) }
             )
 
-            Screen.Home, Screen.Translate -> {
+            Screen.Home, Screen.Buddy, Screen.Translate -> {
                 Column(Modifier.fillMaxSize()) {
                     Crossfade(targetState = s, animationSpec = tween(220), modifier = Modifier.weight(1f), label = "sekme") { tab ->
                       Box(Modifier.fillMaxSize()) {
-                        if (tab == Screen.Home) {
+                        if (tab == Screen.Buddy) {
+                            BuddyHomeScreen(
+                                engine = avatar,
+                                store = buddy,
+                                onCall = { withMic { goTo(Screen.Call) } },
+                                onOfflineLesson = {
+                                    val topic = settings.topic
+                                    val l = progress.nextLesson(topic) ?: LESSONS.first { it.topic == topic }
+                                    goTo(Screen.Learn(l.id))
+                                }
+                            )
+                        } else if (tab == Screen.Home) {
                             HomeScreen(
                                 progress = progress,
                                 settings = settings,
@@ -187,6 +218,7 @@ fun KonusApp(
                                 onChangeProfile = { goTo(Screen.Onboarding) },
                                 onTravelPrep = { goTo(Screen.TravelPrep) },
                                 onStart = { goTo(Screen.Learn(it)) },
+                                onBuddy = { goTo(Screen.Buddy) },
                                 onTranslator = { goTo(Screen.Translate) },
                                 onTranslatorMode = { m ->
                                     translateMode = m
@@ -234,6 +266,13 @@ fun KonusApp(
                             colors = colors
                         )
                         NavigationBarItem(
+                            selected = s == Screen.Buddy,
+                            onClick = { if (s != Screen.Buddy) goTo(Screen.Buddy) },
+                            icon = { Icon(Icons.Filled.Videocam, contentDescription = null) },
+                            label = { Text("Arkadaşım", fontWeight = FontWeight.Bold) },
+                            colors = colors
+                        )
+                        NavigationBarItem(
                             selected = s == Screen.Translate,
                             onClick = { if (s != Screen.Translate) goTo(Screen.Translate) },
                             icon = { Icon(Icons.Filled.Translate, contentDescription = null) },
@@ -245,7 +284,7 @@ fun KonusApp(
             }
 
             is Screen.Learn -> {
-                val lesson = LESSONS.first { it.id == s.lessonId }
+                val lesson = LESSONS.first { it.id == s.lessonId }.withTeacher(Teachers.current.name)
                 LearnScreen(
                     lesson = lesson,
                     speaker = speaker,
@@ -258,11 +297,12 @@ fun KonusApp(
             }
 
             is Screen.Talk -> {
-                val lesson = LESSONS.first { it.id == s.lessonId }
+                val lesson = LESSONS.first { it.id == s.lessonId }.withTeacher(Teachers.current.name)
                 TalkScreen(
                     lesson = lesson,
                     speaker = speaker,
                     listener = listener,
+                    avatar = avatar,
                     withMic = withMic,
                     onClose = { goTo(Screen.Home) },
                     onDone = { talkScores ->
@@ -275,7 +315,7 @@ fun KonusApp(
             }
 
             is Screen.Result -> {
-                val lesson = LESSONS.first { it.id == s.lessonId }
+                val lesson = LESSONS.first { it.id == s.lessonId }.withTeacher(Teachers.current.name)
                 ResultScreen(
                     lesson = lesson,
                     score = s.score,
@@ -286,7 +326,7 @@ fun KonusApp(
             }
 
             // Tam ekran sayfalar yukarıda çiziliyor
-            Screen.LiveCamera, is Screen.Captions -> Unit
+            Screen.LiveCamera, Screen.Call, is Screen.Captions -> Unit
         }
     }
 }

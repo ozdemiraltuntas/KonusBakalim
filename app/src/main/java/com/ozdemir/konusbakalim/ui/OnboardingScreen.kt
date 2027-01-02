@@ -61,8 +61,8 @@ fun OnboardingScreen(settings: Settings, onDone: () -> Unit) {
             Leo(modifier = Modifier.weight(0.3f))
             Spacer(Modifier.width(12.dp))
             Bubble(
-                main = "Hi! I'm Leo.",
-                sub = "Merhaba! Ben Leo. Sana en uygun dersleri seçmem için seni biraz tanıyayım.",
+                main = "Hi! I'm ${com.ozdemir.konusbakalim.avatar.Teachers.current.name}.",
+                sub = "Merhaba! Ben ${com.ozdemir.konusbakalim.avatar.Teachers.current.name}. Sana en uygun dersleri seçmem için seni biraz tanıyayım.",
                 modifier = Modifier
                     .weight(0.7f)
                     .padding(bottom = 8.dp)
@@ -106,7 +106,7 @@ fun OnboardingScreen(settings: Settings, onDone: () -> Unit) {
 
         Text("Kolaylıklar", fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = K.Ink, modifier = Modifier.padding(top = 6.dp))
         OnbSwitch("Büyük yazı", "Yazılar daha büyük ve rahat okunur", big) { big = it }
-        OnbSwitch("Leo yavaş konuşsun", "Kelimeler daha yavaş ve net söylenir", slow) { slow = it }
+        OnbSwitch("Yavaş konuşulsun", "Kelimeler daha yavaş ve net söylenir", slow) { slow = it }
 
         PrimaryButton(
             text = "Başlayalım",

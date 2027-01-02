@@ -67,6 +67,7 @@ fun LearnScreen(
     LaunchedEffect(index) {
         result = null
         error = null
+        speaker.teacherFemale = com.ozdemir.konusbakalim.avatar.Teachers.current.female
         delay(400)
         speaker.speak(phrase.en, slow)
     }
@@ -254,7 +255,7 @@ fun LearnScreen(
                     .aspectRatio(1f)
             )
             PrimaryButton(
-                text = if (index < lesson.phrases.lastIndex) "Devam" else "Devam · Leo ile dene",
+                text = if (index < lesson.phrases.lastIndex) "Devam" else "Devam · ${com.ozdemir.konusbakalim.avatar.Teachers.current.name} ile dene",
                 onClick = {
                     listener.cancel()
                     speaker.stop()

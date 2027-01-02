@@ -1,6 +1,17 @@
-# Konuş Bakalım — v1.9.0
+# Konuş Bakalım — v2.0.0
 
-Leo ile konuşarak İngilizce öğreten Android uygulaması (yetişkinler için) + internetsiz Cep Çevirmeni.
+Gerçek insan görüntülü bir arkadaşla konuşarak İngilizce öğreten Android uygulaması (yetişkinler için) + internetsiz Cep Çevirmeni.
+
+## Yenilikler (v2.0.0)
+
+- Çizgi karakter gitti: karşında gerçek insan görüntülü bir arkadaş var.
+  Sofia, Lily, Oliver ve Leo'dan birini seç.
+- Arkadaşım sekmesi: görüntülü arama gibi birebir İngilizce sohbet. Seni dinler,
+  cevap verir, hatanı nazikçe Türkçe açıklar ve doğrusunu ekranda gösterir.
+- "Anlamadım" ve "Ne diyeyim?" düğmeleri: takıldığında Türkçe destek.
+- Kaldığınız yeri ve hatalarını hatırlar, bir dahaki sefere oradan devam eder.
+- Derslerdeki konuşmaları da seçtiğin arkadaş görüntülü yapar (internetsiz).
+- Serbest sohbet internet ve ücretsiz Google anahtarı ister (18 yaş üstü).
 
 ## Yenilikler (v1.9.0)
 
@@ -150,3 +161,9 @@ Leo ile konuşarak İngilizce öğreten Android uygulaması (yetişkinler için)
 ## Notlar
 - Kamera şimdilik Latin alfabeli dilleri okur (İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca vb.).
 - İlk mikrofon kullanımında izin istenir.
+
+## Gerçek insan görüntüsü (duix klasörü)
+- Duix Mobile (https://github.com/duixcom/Duix-Mobile). Lisans: duix/LICENSE-DUIX.md. "Powered by Duix.com" yazısı uygulamada kalmalı.
+- Aylık 1000 etkin kullanıcıyı geçerse duix.com'dan ayrıca izin almak gerekir.
+- Görüntü motoru açılırken telefon modeli, ekran boyutu ve uygulama adını Duix sunucusuna bildirir (resource_loader.jar).
+- Yerel kitaplıklar NDK r26b ile kaynaktan derlendi; onnxruntime adı, ses paketiyle çakışmasın diye libduixort.so yapıldı.

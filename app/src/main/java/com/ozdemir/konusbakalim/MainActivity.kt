@@ -12,6 +12,9 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.ozdemir.konusbakalim.data.Progress
+import com.ozdemir.konusbakalim.avatar.AvatarEngine
+import com.ozdemir.konusbakalim.avatar.Teachers
+import com.ozdemir.konusbakalim.buddy.BuddyStore
 import com.ozdemir.konusbakalim.data.Settings
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
@@ -47,6 +50,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var ocr: OcrModels
     private lateinit var reader: TextReader
     private lateinit var saved: SavedStore
+    private lateinit var avatar: AvatarEngine
+    private lateinit var buddy: BuddyStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,6 +72,9 @@ class MainActivity : ComponentActivity() {
         ocr = OcrModels(this)
         reader = TextReader()
         saved = SavedStore(this)
+        Teachers.init(this)
+        avatar = AvatarEngine(applicationContext)
+        buddy = BuddyStore(this)
 
         val prefs = getSharedPreferences("konus_ayar", MODE_PRIVATE)
 
@@ -102,6 +110,8 @@ class MainActivity : ComponentActivity() {
                     translator = translator,
                     reader = reader,
                     saved = saved,
+                    avatar = avatar,
+                    buddy = buddy,
                     themeMode = themeMode,
                     onThemeChange = { mode ->
                         themeMode = mode
@@ -135,6 +145,7 @@ class MainActivity : ComponentActivity() {
         captions.stop()
         vosk.release()
         speaker.shutdown()
+        avatar.release()
         translator.close()
         reader.close()
         WhisperPack.release()

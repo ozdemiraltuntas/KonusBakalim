@@ -50,6 +50,9 @@ import com.ozdemir.konusbakalim.data.OUTRO_TR
 import com.ozdemir.konusbakalim.speech.Listener
 import com.ozdemir.konusbakalim.speech.Scoring
 import com.ozdemir.konusbakalim.speech.Speaker
+import com.ozdemir.konusbakalim.avatar.AvatarEngine
+import com.ozdemir.konusbakalim.avatar.AvatarView
+import com.ozdemir.konusbakalim.avatar.Teachers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -63,6 +66,7 @@ fun TalkScreen(
     lesson: Lesson,
     speaker: Speaker,
     listener: Listener,
+    avatar: AvatarEngine,
     withMic: (() -> Unit) -> Unit,
     onClose: () -> Unit,
     onDone: (List<Int>) -> Unit
@@ -78,9 +82,18 @@ fun TalkScreen(
     var advancing by remember { mutableStateOf(false) }
     val finished = turn >= lesson.turns.size
     val scope = rememberCoroutineScope()
+    val teacher = Teachers.current
+    val live = remember { avatar.isInstalled(teacher) }
     val listState = rememberLazyListState()
 
     LaunchedEffect(turn) {
+        speaker.teacherFemale = teacher.female
+        // İlk cümleden önce görüntünün açılmasını bekle
+        var waited = 0
+        while (turn == 0 && live && !avatar.ready && avatar.problem == null && waited < 12000) {
+            delay(100)
+            waited += 100
+        }
         attempts = 0
         lastResult = null
         error = null
@@ -100,7 +113,12 @@ fun TalkScreen(
         if (msgs.isNotEmpty()) listState.animateScrollToItem(msgs.size)
     }
     DisposableEffect(Unit) {
-        onDispose { listener.cancel() }
+        // Derste de gerçek görüntü konuşsun (internetsiz çalışır)
+        if (live) speaker.avatar = avatar
+        onDispose {
+            listener.cancel()
+            speaker.avatar = null
+        }
     }
 
     val current = if (!finished) lesson.turns[turn] else null
@@ -179,9 +197,15 @@ fun TalkScreen(
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Leo(modifier = Modifier.weight(0.32f), talking = speaker.speaking, happy = finished)
+                AvatarView(
+                    teacher, avatar,
+                    Modifier
+                        .weight(0.5f)
+                        .aspectRatio(0.72f)
+                        .clip(RoundedCornerShape(22.dp))
+                )
                 Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(0.68f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.weight(0.5f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Konuşma hızı", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = K.White)
                     Row(
                         Modifier
@@ -298,7 +322,7 @@ fun TalkScreen(
                 ) {
                     RoundIconButton(
                         icon = Icons.AutoMirrored.Filled.VolumeUp,
-                        description = "Leo'yu tekrar dinle",
+                        description = "${teacher.name}: tekrar dinle",
                         onClick = { current?.let { speaker.speak(it.leoEn, slow) } }
                     )
                     MicButton(

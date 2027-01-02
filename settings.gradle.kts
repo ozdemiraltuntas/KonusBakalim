@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "KonusBakalim"
 include(":app")
+include(":duix")

@@ -13,6 +13,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.ozdemir.konusbakalim.avatar.AvatarEngine
+import com.ozdemir.konusbakalim.avatar.readWav16k
 import java.util.Locale
 
 /** Bir dilin sesli okuma durumu. */
@@ -41,6 +43,19 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
     /** Kullanılan seslendirme motorunun paket adı. */
     var enginePackage: String? = null
         private set
+
+    /** Takılıysa İngilizce cümleleri gerçek insan görüntüsü söyler (ağzı sesle birlikte oynar). */
+    var avatar: AvatarEngine? = null
+        set(v) {
+            stop()
+            field?.onDone = null
+            field = v
+            v?.onDone = { speaking = false }
+        }
+    /** Derslerde arkadaşın sesi: kadın / erkek */
+    var teacherFemale: Boolean? = null
+    private var fileId = 0
+    private val files = java.util.concurrent.Executors.newSingleThreadExecutor()
 
     private val main = Handler(Looper.getMainLooper())
     private var tts: TextToSpeech? = null
@@ -75,10 +90,15 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
         }
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) {
+                if (utteranceId?.startsWith("dosya_") == true) return
                 main.post { speaking = true }
             }
 
             override fun onDone(utteranceId: String?) {
+                if (utteranceId?.startsWith("dosya_") == true) {
+                    playFile(utteranceId.removePrefix("dosya_").toInt())
+                    return
+                }
                 main.post { speaking = false }
             }
 
@@ -128,7 +148,7 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
         !v.features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
 
     /** Dil için en iyi sesi seç: önce telefona inmiş, aynı ülke, yüksek kalite. */
-    private fun pickVoice(engine: TextToSpeech, locale: Locale) {
+    private fun pickVoice(engine: TextToSpeech, locale: Locale, female: Boolean? = null) {
         val voices = try {
             engine.voices
         } catch (_: Exception) {
@@ -138,6 +158,7 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
             .filter { it.locale.language == locale.language }
             .sortedWith(
                 compareByDescending<Voice> { isInstalled(it) && !it.isNetworkConnectionRequired }
+                    .thenByDescending { female != null && isFemale(it) == female }
                     .thenByDescending { it.locale.country == locale.country }
                     .thenByDescending { it.quality }
             )
@@ -145,6 +166,36 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
         try {
             engine.setVoice(best)
         } catch (_: Exception) {
+        }
+    }
+
+    /** Google'ın İngilizce seslerinden hangisi kadın, hangisi erkek (bilinmiyorsa null). */
+    private fun isFemale(v: Voice): Boolean? = when (Regex("x-([a-z]{3})").find(v.name)?.groupValues?.get(1)) {
+        "tpf", "sfg", "iob", "iog", "tpc", "fis", "gba", "gbc", "gbg" -> true
+        "tpd", "iol", "iom", "rjs", "gbb", "gbd" -> false
+        else -> null
+    }
+
+    private fun waveFile(id: Int) = java.io.File(context.cacheDir, "arkadas_${id % 2}.wav")
+
+    private fun playFile(id: Int) {
+        files.execute {
+            val pcm = try {
+                readWav16k(waveFile(id))
+            } catch (_: Exception) {
+                null
+            }
+            main.post {
+                val a = avatar
+                if (id != fileId || a == null || !speaking) return@post
+                if (pcm == null) {
+                    speaking = false
+                    return@post
+                }
+                a.begin()
+                a.push(pcm)
+                a.end()
+            }
         }
     }
 
@@ -156,7 +207,8 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
         if (!ready || text.isBlank()) return false
         val r = engine.setLanguage(locale)
         if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) return false
-        pickVoice(engine, locale)
+        val teacherVoice = voice == null && locale.language == "en"
+        pickVoice(engine, locale, if (teacherVoice) teacherFemale else null)
         engine.setSpeechRate(if (slow) 0.7f else 1.0f)
         // Konuşan erkekse kalın, kadınsa ince ses
         engine.setPitch(
@@ -166,6 +218,14 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
                 null -> 1.0f
             }
         )
+        val a = avatar
+        if (a != null && teacherVoice) {
+            a.stop()
+            engine.stop()
+            val id = ++fileId
+            speaking = true
+            if (engine.synthesizeToFile(text, null, waveFile(id), "dosya_$id") == TextToSpeech.SUCCESS) return true
+        }
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "leo_" + System.nanoTime())
         return true
     }
@@ -210,6 +270,8 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
     }
 
     fun stop() {
+        fileId++
+        avatar?.stop()
         tts?.stop()
         speaking = false
     }

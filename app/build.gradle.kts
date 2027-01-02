@@ -12,8 +12,8 @@ android {
         applicationId = "com.ozdemir.konusbakalim"
         minSdk = 26
         targetSdk = 35
-        versionCode = 28
-        versionName = "1.9.0"
+        versionCode = 29
+        versionName = "2.0.0"
 
         // Sadece günümüz telefonlarının işlemcisi (64 bit ARM): APK çok küçülür
         ndk {
@@ -64,6 +64,8 @@ android {
     // Birden fazla kütüphanede aynı yardımcı dosya olabilir: birini seç
     packaging {
         jniLibs {
+            // Kitaplıklar APK içinde sıkıştırılsın: indirme küçük kalsın
+            useLegacyPackaging = true
             pickFirsts += "**/libc++_shared.so"
             pickFirsts += "**/libonnxruntime.so"
         }
@@ -116,6 +118,11 @@ dependencies {
 
     // Yapay zeka ses tanıma (Whisper) - Yunanca vb. dilleri internetsiz anlar
     implementation("com.github.k2-fsa:sherpa-onnx:v1.12.29")
+
+    // Gerçek insan görüntülü öğretmen (telefonda çalışır)
+    implementation(project(":duix"))
+    // Canlı sesli sohbet bağlantısı
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

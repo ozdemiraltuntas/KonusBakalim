@@ -63,6 +63,20 @@ class Progress(context: Context) {
         val count = if (prefs.getLong("countDay", -1L) == t) prefs.getInt("count", 0) + 1 else 1
         e.putLong("countDay", t).putInt("count", count)
 
+        bumpStreak(e, t)
+        e.commit()
+        refresh()
+    }
+
+    /** Arkadaşla yapılan sohbet de günlük seriyi sürdürür. */
+    fun practiced() {
+        val e = prefs.edit()
+        bumpStreak(e, today())
+        e.commit()
+        refresh()
+    }
+
+    private fun bumpStreak(e: android.content.SharedPreferences.Editor, t: Long) {
         val last = prefs.getLong("streakDay", -10L)
         val old = prefs.getInt("streak", 0)
         val newStreak = when (last) {
@@ -71,7 +85,5 @@ class Progress(context: Context) {
             else -> 1
         }
         e.putLong("streakDay", t).putInt("streak", newStreak)
-        e.commit()
-        refresh()
     }
 }

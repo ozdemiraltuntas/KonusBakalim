@@ -1,6 +1,12 @@
 package com.ozdemir.konusbakalim.ui
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
+import androidx.compose.material.icons.filled.Videocam
+import com.ozdemir.konusbakalim.avatar.Teachers
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material.icons.filled.CameraAlt
@@ -64,8 +70,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ozdemir.konusbakalim.data.DAILY_GOAL
-import com.ozdemir.konusbakalim.data.GREETING_EN
-import com.ozdemir.konusbakalim.data.GREETING_TR
 import com.ozdemir.konusbakalim.data.Lesson
 import com.ozdemir.konusbakalim.data.Progress
 import com.ozdemir.konusbakalim.data.Settings
@@ -92,6 +96,7 @@ fun HomeScreen(
     settings: Settings,
     speaker: Speaker,
     onStart: (Int) -> Unit,
+    onBuddy: () -> Unit,
     onTranslator: () -> Unit,
     onTranslatorMode: (Int) -> Unit,
     onChangeProfile: () -> Unit,
@@ -183,7 +188,43 @@ fun HomeScreen(
             }
         }
 
-        // Leo kartı
+        // Görüntülü konuşma kartı
+        item {
+            val t = Teachers.current
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1.05f)
+                    .clip(RoundedCornerShape(30.dp))
+                    .clickable(role = Role.Button, onClickLabel = "${t.name} ile konuş", onClick = onBuddy)
+            ) {
+                Image(
+                    painterResource(t.photo),
+                    contentDescription = t.name,
+                    contentScale = ContentScale.Crop,
+                    alignment = Alignment.TopCenter,
+                    modifier = Modifier.fillMaxSize()
+                )
+                Column(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE60B0F24))))
+                        .padding(start = 20.dp, end = 20.dp, top = 56.dp, bottom = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text("Ready to talk?", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = K.White)
+                    PrimaryButton(
+                        text = "${t.name} ile görüntülü konuş",
+                        onClick = onBuddy,
+                        modifier = Modifier.fillMaxWidth(),
+                        icon = Icons.Filled.Videocam
+                    )
+                }
+            }
+        }
+
+        // Ders kartı
         item {
             Column(
                 Modifier
@@ -193,25 +234,6 @@ fun HomeScreen(
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Leo(
-                        modifier = Modifier
-                            .weight(0.3f)
-                            .clickable(role = Role.Button, onClickLabel = "Leo'yu dinle") {
-                                speaker.speak(GREETING_EN, settings.slowVoice)
-                            },
-                        talking = speaker.speaking
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Bubble(
-                        main = GREETING_EN,
-                        sub = GREETING_TR,
-                        modifier = Modifier
-                            .weight(0.7f)
-                            .padding(bottom = 8.dp)
-                    )
-                }
-
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text("Günlük hedef", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = K.White)
@@ -473,7 +495,7 @@ private fun LessonRow(
             Text(
                 when {
                     done && best != null -> "En iyi puan %$best"
-                    unlocked -> "${lesson.phrases.size} kalıp · Leo ile rol yapma"
+                    unlocked -> "${lesson.phrases.size} kalıp · ${Teachers.current.name} ile rol yapma"
                     else -> "Önceki dersi bitirince açılır"
                 },
                 fontSize = 13.sp,
@@ -530,7 +552,7 @@ private fun SettingsDialog(
                 Spacer(Modifier.size(8.dp))
                 Text("Kolaylık", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = K.Muted)
                 SwitchRow("Büyük yazı", settings.bigText) { settings.setBig(it) }
-                SwitchRow("Leo yavaş konuşsun", settings.slowVoice) { settings.setSlow(it) }
+                SwitchRow("Yavaş konuşulsun", settings.slowVoice) { settings.setSlow(it) }
                 Spacer(Modifier.size(8.dp))
                 TextButton(onClick = onChangeProfile) {
                     Text("Profilimi değiştir", fontWeight = FontWeight.Bold)
