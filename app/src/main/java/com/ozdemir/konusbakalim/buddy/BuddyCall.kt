@@ -310,7 +310,8 @@ class BuddyCall(
         when {
             "api key" in r || "api_key" in r || code == 401 || code == 403 -> {
                 badKey = true
-                fail("Sohbet anahtarı çalışmadı. Anahtarı kontrol edip yeniden gir.")
+                store.clearKey()
+                fail("Sohbet anahtarı çalışmadı. Google sayfasından anahtarı tekrar kopyalayıp yapıştır.")
             }
             "quota" in r || "exhausted" in r || code == 429 ->
                 fail("Bugünkü ücretsiz konuşma hakkın doldu. Yarın yenilenir; o zamana kadar derslerle devam edebilirsin.")
