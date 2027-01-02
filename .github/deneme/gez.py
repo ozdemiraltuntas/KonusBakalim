@@ -13,6 +13,10 @@ def texts(x): return [t for t in re.findall(r'text="([^"]+)"',x)]
 def tap(label,tries=6,scroll=True):
     for i in range(tries):
         x=dump()
+        if "responding" in x:
+            for b in re.findall(r'text="Wait"[^>]*bounds="([^"]+)"',x):
+                q=list(map(int,re.findall(r'\d+',b))); sh('input','tap',str((q[0]+q[2])//2),str((q[1]+q[3])//2)); time.sleep(4)
+            x=dump()
         for m in re.finditer(r'<node [^>]*>',x):
             s=m.group(0)
             if re.search(r'(text|content-desc)="[^"]*'+re.escape(label),s):
@@ -24,6 +28,8 @@ def tap(label,tries=6,scroll=True):
     print('BULUNAMADI',label,texts(dump())[:25],flush=True); return False
 print('ABI',sh('getprop','ro.product.cpu.abilist'))
 sh('pm','grant','com.ozdemir.konusbakalim','android.permission.RECORD_AUDIO')
+sh('settings','put','global','hide_error_dialogs','1'); time.sleep(20)
+if "isn't responding" in dump(): sh('input','keyevent','4'); time.sleep(3)
 sh('logcat','-c'); sh('am','start','-n','com.ozdemir.konusbakalim/.MainActivity'); time.sleep(12)
 shot('acilis'); tap('Sohbet etmek istiyorum'); tap('Başlayalım'); time.sleep(2); shot('ana')
 tap('Arkadaşım',scroll=False); shot('arkadas')
