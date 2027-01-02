@@ -106,19 +106,7 @@ fun CallScreen(
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(t.name, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = K.White)
-                    Text(
-                        when (call.state) {
-                            CallState.CONNECTING -> "Bağlanıyor…"
-                            CallState.THINKING -> "Düşünüyor…"
-                            CallState.SPEAKING -> "Konuşuyor"
-                            CallState.LISTENING -> if (call.muted) "Mikrofon kapalı" else "Seni dinliyor, konuş"
-                            CallState.ENDED -> "Konuşma bitti"
-                        },
-                        fontSize = 15.sp, color = K.White
-                    )
-                }
+                androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                 Glass("Türkçe yazı: ${if (showTr) "açık" else "kapalı"}") { showTr = !showTr }
             }
         }
@@ -132,6 +120,19 @@ fun CallScreen(
                 .padding(start = 18.dp, end = 18.dp, top = 40.dp, bottom = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            Column(Modifier.fillMaxWidth()) {
+                    Text(t.name, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = K.White)
+                    Text(
+                        when (call.state) {
+                            CallState.CONNECTING -> "Bağlanıyor…"
+                            CallState.THINKING -> "Düşünüyor…"
+                            CallState.SPEAKING -> "Konuşuyor"
+                            CallState.LISTENING -> if (call.muted) "Mikrofon kapalı" else "Seni dinliyor, konuş"
+                            CallState.ENDED -> "Konuşma bitti"
+                        },
+                        fontSize = 15.sp, color = K.White
+                    )
+                }
             if (call.state == CallState.ENDED) {
                 Ended(call, onClose)
             } else {
