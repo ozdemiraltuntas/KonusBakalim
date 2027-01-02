@@ -1,33 +1,42 @@
-# Ana dal dışındaki çalışmaları derler. Yayınlamaz; APK sadece bu çalışmanın ekinde durur.
-name: Deneme APK
-
+name: Ekran denemesi
 on:
   push:
-    branches-ignore: [main]
-
+    branches: [deneme-ekran]
 permissions:
-  contents: read
-
+  contents: write
 jobs:
-  apk:
+  ekran:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
+        with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-      - name: İmza anahtarını koy
-        env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
-        run: echo "$KEYSTORE_B64" | base64 -d > app/konus.jks
-      - name: APK yap
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
-      - uses: actions/upload-artifact@v4
+      - run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: |
+          ls -la app/build/outputs/apk/debug; unzip -lv app/build/outputs/apk/debug/*.apk | grep -E 'lib/'
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
         with:
-          name: deneme-apk
-          path: app/build/outputs/apk/release/*.apk
-          retention-days: 14
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 6144M
+          disable-animations: true
+          script: |
+            adb install -r app/build/outputs/apk/debug/*.apk
+            python3 .github/deneme/gez.py > gez.txt 2>&1 || true
+            adb logcat -d > hepsi.txt || true
+      - run: |
+          cat gez.txt || true
+          echo ==== LOG
+          grep -E 'AndroidRuntime|FATAL|DEBUG  |tombstone|Arkadas|DUIX|duix|UnsatisfiedLink' hepsi.txt | cut -c1-220 | grep -v '耗时' | tail -120 | tee gunluk.txt || true
+          grep -c '耗时' hepsi.txt || true
+          mkdir -p ekran; cp gez.txt gunluk.txt ekran/ || true
+          git config user.name deneme; git config user.email deneme@users.noreply.github.com
+          git checkout --orphan deneme-ekran-sonuc; git rm -rfq --cached .; git add -f ekran; git commit -qm "deneme sonucu"; git push -f origin deneme-ekran-sonuc
