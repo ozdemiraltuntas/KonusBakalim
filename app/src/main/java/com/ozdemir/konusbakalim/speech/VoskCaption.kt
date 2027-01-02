@@ -7,8 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.json.JSONObject
 import org.vosk.Recognizer
-import org.vosk.android.RecognitionListener
-import org.vosk.android.SpeechService
 
 /**
  * Kesintisiz dinleme: mikrofon hiç kapanmaz, konuşma kaçmaz.
@@ -24,8 +22,12 @@ class VoskCaption(private val models: VoskModels) : CaptionEngine {
         private set
 
     private val main = Handler(Looper.getMainLooper())
-    private var service: SpeechService? = null
-    private var session = 0
+    private var mic: MicTap? = null
+    @Volatile private var held = false
+    private var vote = VoiceVote()
+    override var lastVoice: VoiceKind? = null
+        private set
+    @Volatile private var session = 0
 
     /**
      * Haber/film gibi durmadan konuşulan seslerde cümle sonu (sessizlik) gelmez;
@@ -50,6 +52,9 @@ class VoskCaption(private val models: VoskModels) : CaptionEngine {
         error = null
         running = true
         committed = 0
+        held = false
+        lastVoice = null
+        vote = VoiceVote()
         lastCommitAt = android.os.SystemClock.elapsedRealtime()
         val mySession = ++session
 
@@ -63,55 +68,7 @@ class VoskCaption(private val models: VoskModels) : CaptionEngine {
                         rec.close()
                         return@post
                     }
-                    try {
-                        val s = SpeechService(rec, 16000f)
-                        service = s
-                        s.startListening(object : RecognitionListener {
-                            override fun onPartialResult(hypothesis: String?) {
-                                val p = parse(hypothesis, "partial")
-                                if (p.isBlank()) return
-                                val words = p.split(' ').filter { it.isNotBlank() }
-                                if (committed > words.size) committed = 0
-                                val now = android.os.SystemClock.elapsedRealtime()
-                                // Son 2 kelime henüz değişebilir: onları bekletiyoruz
-                                val ripe = words.size - 2 - committed
-                                if (ripe >= chunkWords || (ripe >= 4 && now - lastCommitAt > 5000)) {
-                                    val chunk = words.subList(committed, words.size - 2).joinToString(" ")
-                                    committed = words.size - 2
-                                    lastCommitAt = now
-                                    onFinal(chunk)
-                                }
-                                partial = words.drop(committed).joinToString(" ")
-                            }
-
-                            private fun finish(t: String) {
-                                val words = t.split(' ').filter { it.isNotBlank() }
-                                val rest = if (committed < words.size) words.drop(committed).joinToString(" ") else ""
-                                committed = 0
-                                lastCommitAt = android.os.SystemClock.elapsedRealtime()
-                                partial = ""
-                                if (rest.isNotBlank()) onFinal(rest)
-                            }
-
-                            override fun onResult(hypothesis: String?) {
-                                finish(parse(hypothesis, "text"))
-                            }
-
-                            override fun onFinalResult(hypothesis: String?) {
-                                finish(parse(hypothesis, "text"))
-                            }
-
-                            override fun onError(exception: Exception?) {
-                                error = "Mikrofon hatası: ${exception?.message ?: "bilinmiyor"}"
-                                stop()
-                            }
-
-                            override fun onTimeout() {}
-                        })
-                    } catch (t: Throwable) {
-                        error = "Mikrofon açılamadı: ${t.message ?: t.javaClass.simpleName}"
-                        running = false
-                    }
+                    listen(rec, mySession, onFinal)
                 }
             } catch (t: Throwable) {
                 main.post {
@@ -122,6 +79,75 @@ class VoskCaption(private val models: VoskModels) : CaptionEngine {
         }.start()
     }
 
+    /** Mikrofonu kendimiz okuyoruz: aynı sesten hem yazı hem erkek/kadın bilgisi çıkar. */
+    private fun listen(rec: Recognizer, mySession: Int, onFinal: (String) -> Unit) {
+        val v = vote
+        // Tanıyıcı yalnız mikrofon ipliğinde kullanılır; o iplik bitince kapanır
+        val m = MicTap(
+            onAudio = { b, n ->
+                if (mySession == session) {
+                    if (held) {
+                        // Bekletirken telefonun kendi sesi yazıya karışmasın
+                    } else {
+                        v.add(b, n)
+                        if (rec.acceptWaveForm(b, n)) {
+                            val t = parse(rec.result, "text")
+                            main.post { if (mySession == session) finish(t, onFinal) }
+                        } else {
+                            val p = parse(rec.partialResult, "partial")
+                            if (p.isNotBlank()) main.post { if (mySession == session) grow(p, onFinal) }
+                        }
+                    }
+                }
+            },
+            onFail = { msg ->
+                main.post {
+                    if (mySession == session) {
+                        error = "Mikrofon açılamadı: $msg"
+                        stop()
+                    }
+                }
+            },
+            onEnd = {
+                try {
+                    rec.close()
+                } catch (_: Throwable) {
+                }
+            }
+        )
+        mic = m
+        m.start()
+    }
+
+    private fun say(text: String, onFinal: (String) -> Unit) {
+        lastVoice = vote.take()
+        onFinal(text)
+    }
+
+    private fun grow(p: String, onFinal: (String) -> Unit) {
+        val words = p.split(' ').filter { it.isNotBlank() }
+        if (committed > words.size) committed = 0
+        val now = android.os.SystemClock.elapsedRealtime()
+        // Son 2 kelime henüz değişebilir: onları bekletiyoruz
+        val ripe = words.size - 2 - committed
+        if (ripe >= chunkWords || (ripe >= 4 && now - lastCommitAt > 5000)) {
+            val chunk = words.subList(committed, words.size - 2).joinToString(" ")
+            committed = words.size - 2
+            lastCommitAt = now
+            say(chunk, onFinal)
+        }
+        partial = words.drop(committed).joinToString(" ")
+    }
+
+    private fun finish(t: String, onFinal: (String) -> Unit) {
+        val words = t.split(' ').filter { it.isNotBlank() }
+        val rest = if (committed < words.size) words.drop(committed).joinToString(" ") else ""
+        committed = 0
+        lastCommitAt = android.os.SystemClock.elapsedRealtime()
+        partial = ""
+        if (rest.isNotBlank()) say(rest, onFinal)
+    }
+
     private fun parse(json: String?, key: String): String = try {
         JSONObject(json ?: "{}").optString(key, "").trim()
     } catch (_: Exception) {
@@ -129,27 +155,14 @@ class VoskCaption(private val models: VoskModels) : CaptionEngine {
     }
 
     override fun setHold(hold: Boolean) {
-        try {
-            service?.setPause(hold)
-        } catch (_: Exception) {
-        }
+        held = hold
     }
 
     override fun stop() {
         running = false
         session++
-        val s = service
-        if (s != null) {
-            try {
-                s.stop()
-            } catch (_: Throwable) {
-            }
-            try {
-                s.shutdown()
-            } catch (_: Throwable) {
-            }
-        }
-        service = null
+        mic?.stop()
+        mic = null
         partial = ""
     }
 

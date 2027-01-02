@@ -141,13 +141,15 @@ fun CaptionScreen(
         seg.stop()
         if (paused || !ready) return@LaunchedEffect
         engine.start(from.tag) { text ->
+            // Erkek konuşuyorsa erkek, kadın konuşuyorsa kadın sesiyle okunur
+            val who = engine.lastVoice
             translator.translate(
                 text, from.code, to.code,
                 onResult = { r ->
                     lines.add(CaptionLine(text, r))
                     while (lines.size > 40) lines.removeAt(0)
                     partialTr = ""
-                    if (speakNow && !speaker.speakQueued(r, to.locale)) {
+                    if (speakNow && !speaker.speakQueued(r, to.locale, who)) {
                         Toast.makeText(context, "${to.name} ses paketi yok. Çevirmen ekranından \"Sesi indir\".", Toast.LENGTH_SHORT).show()
                     }
                 },
