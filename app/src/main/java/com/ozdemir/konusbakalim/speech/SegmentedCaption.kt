@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
@@ -42,6 +43,83 @@ class SegmentedCaption(private val context: Context) : CaptionEngine {
     private var segments = 0
     private var held = false
 
+    override var lastVoice: VoiceKind? = null
+        private set
+    private var mic: MicTap? = null
+    private var vote = VoiceVote()
+    private var pipe: ParcelFileDescriptor? = null
+    /** Sesi biz verelim: aynı sesten erkek/kadın da anlaşılır. Telefon kabul etmezse eski yola dönülür. */
+    private var ownMic = true
+    @Volatile private var loudBlocks = 0
+
+    private fun closeMic() {
+        mic?.stop()
+        mic = null
+        try {
+            pipe?.close()
+        } catch (_: Throwable) {
+        }
+        pipe = null
+    }
+
+    /** Ses verme bu telefonda çalışmadı: servis mikrofonu kendisi açsın */
+    private fun giveUpOwnMic() {
+        ownMic = false
+        lastVoice = null
+        closeMic()
+        restart(200)
+    }
+
+    private fun openMic(my: Int): ParcelFileDescriptor? = try {
+        closeMic()
+        val (read, write) = ParcelFileDescriptor.createPipe()
+        pipe = read
+        val out = ParcelFileDescriptor.AutoCloseOutputStream(write)
+        val v = VoiceVote()
+        vote = v
+        loudBlocks = 0
+        var bytes = ByteArray(0)
+        var broken = false
+        val m = MicTap(
+            onAudio = { b, n ->
+                v.add(b, n)
+                if (bytes.size != n * 2) bytes = ByteArray(n * 2)
+                var peak = 0
+                for (i in 0 until n) {
+                    val x = b[i].toInt()
+                    peak = maxOf(peak, kotlin.math.abs(x))
+                    bytes[i * 2] = x.toByte()
+                    bytes[i * 2 + 1] = (x shr 8).toByte()
+                }
+                if (peak > 2500) loudBlocks++
+                if (!broken) try {
+                    out.write(bytes)
+                } catch (_: Exception) {
+                    broken = true // servis bu oturumu kapattı
+                }
+                // 8 saniyelik belirgin sese rağmen hiç yazı gelmedi
+                if (loudBlocks == 40) main.post {
+                    if (my == session && segments == 0 && partial.isBlank()) {
+                        session++
+                        giveUpOwnMic()
+                    }
+                }
+            },
+            onFail = { main.post { if (my == session) { session++; giveUpOwnMic() } } },
+            onEnd = {
+                try {
+                    out.close()
+                } catch (_: Exception) {
+                }
+            }
+        )
+        mic = m
+        m.start()
+        read
+    } catch (_: Throwable) {
+        null
+    }
+
     /** Bu dil için kullanılabilir mi? (Android 13+, telefonda Google paketi yüklü) */
     fun canUse(tag: String): Boolean =
         Build.VERSION.SDK_INT >= 33 &&
@@ -76,6 +154,7 @@ class SegmentedCaption(private val context: Context) : CaptionEngine {
         running = false
         session++
         main.removeCallbacksAndMessages(null)
+        closeMic()
         try {
             recognizer?.cancel()
             recognizer?.destroy()
@@ -116,6 +195,7 @@ class SegmentedCaption(private val context: Context) : CaptionEngine {
         }
         recognizer = r
         val my = session
+        val source = if (ownMic) openMic(my) else null
         r.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(params: Bundle?) {}
             override fun onBeginningOfSpeech() {}
@@ -136,6 +216,7 @@ class SegmentedCaption(private val context: Context) : CaptionEngine {
                 partial = ""
                 if (!t.isNullOrBlank()) {
                     segments++
+                    if (source != null) lastVoice = vote.take()
                     onFinal(t.trim())
                 }
             }
@@ -153,6 +234,7 @@ class SegmentedCaption(private val context: Context) : CaptionEngine {
                 partial = ""
                 if (!t.isNullOrBlank()) {
                     segments++
+                    if (source != null) lastVoice = vote.take()
                     onFinal(t.trim())
                 }
                 restart(50)
@@ -163,6 +245,11 @@ class SegmentedCaption(private val context: Context) : CaptionEngine {
                 val half = partial
                 partial = ""
                 if (half.isNotBlank()) onFinal(half)
+                if (source != null && segments == 0) {
+                    // Dışarıdan ses verme desteklenmiyor olabilir: eski yolu dene
+                    giveUpOwnMic()
+                    return
+                }
                 val early = segments == 0 && SystemClock.elapsedRealtime() - startedAt < 4000
                 when (code) {
                     SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> {
@@ -188,6 +275,13 @@ class SegmentedCaption(private val context: Context) : CaptionEngine {
                 RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS
             )
             putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 60000L)
+            if (source != null) {
+                putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE)
+                putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, source)
+                putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
+                putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, android.media.AudioFormat.ENCODING_PCM_16BIT)
+                putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, 16000)
+            }
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
         }
         try {

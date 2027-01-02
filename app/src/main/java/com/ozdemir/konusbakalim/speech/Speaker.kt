@@ -176,6 +176,21 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
         else -> null
     }
 
+    /** Telefonda o cinsiyetten hazır ses varsa olduğu gibi; yoksa ses kalınlaştırılır / inceltilir. */
+    private fun pitchFor(engine: TextToSpeech, voice: VoiceKind?): Float {
+        if (voice == null) return 1.0f
+        val now = try {
+            engine.voice?.let { isFemale(it) }
+        } catch (_: Exception) {
+            null
+        }
+        return when {
+            now == (voice == VoiceKind.FEMALE) -> 1.0f
+            voice == VoiceKind.MALE -> 0.72f
+            else -> 1.12f
+        }
+    }
+
     private fun waveFile(id: Int) = java.io.File(context.cacheDir, "arkadas_${id % 2}.wav")
 
     private fun playFile(id: Int) {
@@ -208,16 +223,10 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
         val r = engine.setLanguage(locale)
         if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) return false
         val teacherVoice = voice == null && locale.language == "en"
-        pickVoice(engine, locale, if (teacherVoice) teacherFemale else null)
+        pickVoice(engine, locale, if (teacherVoice) teacherFemale else voice?.let { it == VoiceKind.FEMALE })
         engine.setSpeechRate(if (slow) 0.7f else 1.0f)
         // Konuşan erkekse kalın, kadınsa ince ses
-        engine.setPitch(
-            when (voice) {
-                VoiceKind.MALE -> 0.72f
-                VoiceKind.FEMALE -> 1.12f
-                null -> 1.0f
-            }
-        )
+        engine.setPitch(pitchFor(engine, voice))
         val a = avatar
         if (a != null && teacherVoice) {
             a.stop()
@@ -233,14 +242,14 @@ class Speaker(private val context: Context) : TextToSpeech.OnInitListener {
     /**
      * Sıraya ekleyerek seslendir (öncekini kesmez). Sesli tercüman için.
      */
-    fun speakQueued(text: String, locale: Locale): Boolean {
+    fun speakQueued(text: String, locale: Locale, voice: VoiceKind? = null): Boolean {
         val engine = tts ?: return false
         if (!ready || text.isBlank()) return false
         val r = engine.setLanguage(locale)
         if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) return false
-        pickVoice(engine, locale)
+        pickVoice(engine, locale, voice?.let { it == VoiceKind.FEMALE })
         engine.setSpeechRate(1.15f)
-        engine.setPitch(1.0f)
+        engine.setPitch(pitchFor(engine, voice))
         engine.speak(text, TextToSpeech.QUEUE_ADD, null, "tercuman_" + System.nanoTime())
         return true
     }

@@ -11,6 +11,8 @@ Gerçek insan görüntülü bir arkadaşla konuşarak İngilizce öğreten Andro
 - "Anlamadım" ve "Ne diyeyim?" düğmeleri: takıldığında Türkçe destek.
 - Kaldığınız yeri ve hatalarını hatırlar, bir dahaki sefere oradan devam eder.
 - Derslerdeki konuşmaları da seçtiğin arkadaş görüntülü yapar (internetsiz).
+- Sesli çeviri (Çevirmen > Altyazı): televizyondaki ya da karşındaki yabancıyı
+  altyazılı ve sesli çevirir; erkeği erkek, kadını kadın sesiyle okur.
 - Serbest sohbet internet ve ücretsiz Google anahtarı ister (18 yaş üstü).
 
 ## Yenilikler (v1.9.0)
